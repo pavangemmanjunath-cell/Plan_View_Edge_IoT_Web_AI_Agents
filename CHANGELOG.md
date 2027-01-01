@@ -10,6 +10,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - The Zenodo DOI [10.5281/zenodo.25862473](https://doi.org/10.5281/zenodo.25862473) in the README, `CITATION.cff` and the release notes, with a BibTeX entry.
 - A link to the walkthrough video on YouTube.
+- `journey_notifier`, a new agent with `track_journey` and `send_journey_updates`: it follows a family from the security scan to the exit pod and sends the journey start and end, any pod fault (with a spare pod), the whole visit time and the CO2 the electric pod saved to a sample phone. A new **My journey** tab shows the stages, the visit start and end times and the phone. A simulation: no real phone or message.
+- A **Connect your AI model** page (`connect.html`) on both sites: a key from any OpenAI-compatible provider, kept for the tab only or in an encrypted vault (AES-GCM, PBKDF2 600,000 rounds) that needs a passphrase, with a test button and "Forget my key".
+- Lingo Bridge, another team's translation network, as a second partner network, after the visitor allows it.
+- The sites are hosted on Vercel, with live links in the README.
+- A README section on edge IoT, solar and wind energy and pod monitoring, and real-model test results.
+
+### Fixed
+
+- A browser test that checked a tab before it had rendered.
 
 ## [1.0.0] - 2027-01-01
 

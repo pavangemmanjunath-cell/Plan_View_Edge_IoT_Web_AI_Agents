@@ -51,7 +51,7 @@ services:
     headers:
       - path: "/live.html"
         name: Content-Security-Policy
-        value: "frame-ancestors 'self' http://127.0.0.1:8080"
+        value: "frame-ancestors 'self' https://equalview.vercel.app"
       - path: "/*"
         name: X-Content-Type-Options
         value: "nosniff"
@@ -103,7 +103,7 @@ services:
       - key: EQUALVIEW_PUBLIC
         value: "1"
       - key: EQUALVIEW_ORIGINS
-        value: http://127.0.0.1:8080,http://localhost:8081
+        value: https://equalview.vercel.app,https://arrival-bus-desk.vercel.app
       - key: EQUALVIEW_STAFF_KEY
         generateValue: true
       - key: AI_MODELS

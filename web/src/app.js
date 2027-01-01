@@ -14,6 +14,7 @@ import { QueuePage } from './queuepage.js';
 import { AgentsPage } from './agentsmap.js';
 import { Desktop } from './desktop.js';
 import { BusDeskPage } from './busdesk.js';
+import { JourneyPage } from './journeypage.js';
 const PRESETS = [[50000, 2, 10], [100000, 2, 10], [200000, 4, 20], [300000, 6, 30]].map(([people, levels, gates]) => ({ people, levels, gates, seats: 4 }));
 const LAKH = { 50000: 'quiet day', 100000: '1 lakh', 200000: '2 lakh', 300000: '3 lakh' };
 const START = { ...PRESETS[1], plus: 10, extended: 4, reserved: 1, booked: true, bonus: true };
@@ -40,7 +41,7 @@ function Stage({ s, set, say, view, onStats, onScene, onPick }) {
   };
   fireNow = fire;
   const ride = stats && stats.ride;
-  return html`<section className="stage" aria-label="3D simulation" hidden=${view === 'queue' || view === 'agents' || view === 'busdesk'}>
+  return html`<section className="stage" aria-label="3D simulation" hidden=${view === 'queue' || view === 'journey' || view === 'agents' || view === 'busdesk'}>
     <div className="view"><canvas ref=${cv} aria-label="3D model of a visitor site with pods moving on rails"></canvas><div className="labels" ref=${lb} aria-hidden="true"></div>
       ${err && html`<p className="err">${err}</p>`}
       ${stats && html`<dl className="hud"><div><dt>pods viewing now</dt><dd>${stats.viewing}</dd></div><div><dt>pods riding</dt><dd>${stats.moving + stats.boarding}</dd></div><div><dt>time in the simulation</dt><dd>${stats.time}</dd></div><div><dt>visits finished</dt><dd>${n0(stats.served)}</dd></div></dl>`}
@@ -139,7 +140,7 @@ const SENSORS = [
 
 function App({ boot }) {
   const [s, setS] = useState({ ...START, ...(boot || {}) }), [log, setLog] = useState([{ id: 0, who: 'Coordinator', text: 'All agents running. Trigger an event to see how they respond.' }]), [asks, setAsks] = useState([]), id = useRef(1), [busy, setBusy] = useState(false), [scene, setScene] = useState(null), [stats, setStats] = useState(null), [unit, setUnit] = useState(null);
-  const here = () => { const h = location.hash.slice(1); if (h === 'assistant' && self.eqView) return self.eqView; return self.eqView = ['simulation', 'control', 'pods', 'queue', 'agents', 'busdesk'].includes(h) ? h : 'desktop'; }, [view, setView] = useState(here);
+  const here = () => { const h = location.hash.slice(1); if (h === 'assistant' && self.eqView) return self.eqView; return self.eqView = ['simulation', 'control', 'pods', 'queue', 'journey', 'agents', 'busdesk'].includes(h) ? h : 'desktop'; }, [view, setView] = useState(here);
   useEffect(() => { const f = () => setView(here()); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   const openPod = u => { setUnit(u); location.hash = 'pods'; };
   const set = p => setS(o => ({ ...o, ...p })), params = toParams(s);
@@ -153,10 +154,11 @@ function App({ boot }) {
   const paid = s.plus + s.extended + s.reserved, share = 1 - r.timeShare[0], late = r.finishHour > DEFAULTS.close, staff = staffPlan(params), perShift = staff.reduce((t, x) => t + x.perShift, 0), flagged = r.pods * 0.01;
   const sim = view === 'simulation';
   return html`<${React.Fragment}>
-    <nav className="tabs scroll" aria-label="Pages">${[['desktop', 'Simulation desktop'], ['simulation', 'Day planner'], ['queue', 'Virtual queue'], ['agents', 'Agents'], ['control', 'Control room'], ['pods', 'Pod records'], ['busdesk', 'Arrival Bus Desk'], ['assistant', 'Ask the agents']].map(([k, t]) => html`<a key=${k} href=${`#${k}`} aria-current=${view === k ? 'page' : undefined}>${t}</a>`)}</nav>
+    <nav className="tabs scroll" aria-label="Pages">${[['desktop', 'Simulation desktop'], ['simulation', 'Day planner'], ['queue', 'Virtual queue'], ['journey', 'My journey'], ['agents', 'Agents'], ['control', 'Control room'], ['pods', 'Pod records'], ['busdesk', 'Arrival Bus Desk'], ['assistant', 'Ask the agents']].map(([k, t]) => html`<a key=${k} href=${`#${k}`} aria-current=${view === k ? 'page' : undefined}>${t}</a>`)}</nav>
     <${Stage} s=${s} set=${set} say=${say} view=${view} onStats=${v => { Site.stats = v; Site.prune(); setStats(v); }} onScene=${v => { Site.scene = v; setScene(v); }} onPick=${openPod} />
     ${view === 'desktop' && html`<${Desktop} s=${s} set=${set} r=${r} walk=${walk} booked=${booked} stats=${stats} scene=${scene} presets=${PRESETS} names=${LAKH} fire=${ev => fireNow(ev)} Log=${Log} />`}
     ${view === 'queue' && html`<${QueuePage} />`}
+    ${view === 'journey' && html`<${JourneyPage} />`}
     ${view === 'agents' && html`<${AgentsPage} />`}
     ${view === 'busdesk' && html`<${BusDeskPage} />`}
     ${createPortal(html`<${React.Fragment}>

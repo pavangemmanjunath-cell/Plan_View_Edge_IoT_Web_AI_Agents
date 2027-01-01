@@ -38,6 +38,19 @@
       ]
     },
     {
+      "source": "/connect.html",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
       "source": "/agent-manifest.json",
       "headers": [
         {

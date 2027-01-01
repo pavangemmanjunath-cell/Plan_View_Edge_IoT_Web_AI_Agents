@@ -30,12 +30,13 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "http://localhost:8081"
+    "https://arrival-bus-desk.vercel.app",
+    "https://lingo-bridge-271272218381.us-central1.run.app"
   ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Calls only the bus desk in allowed_peers, after the visitor agrees."
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees: our Arrival Bus Desk, and Lingo Bridge, a translation site run by another team."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
@@ -79,6 +80,8 @@
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
       "find_visit_times",
+      "track_journey",
+      "send_journey_updates",
       "look_up_pass",
       "check_pass_at_gate",
       "plan_journey",

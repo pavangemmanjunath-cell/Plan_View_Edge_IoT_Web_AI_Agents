@@ -6,6 +6,7 @@ import { createQueue } from './queue.js';
 import { decide, MAX_ALARMS, LIFT_NAMES, TEAM_NAMES, TYPES } from './dispatch.js';
 import { usageNow } from './energy.js';
 import { Devices } from './devices.js';
+import { createJourneys } from './journey.js';
 import { post } from './api.js';
 const round = (v, d = 1) => Math.round(v * 10 ** d) / 10 ** d;
 
@@ -110,3 +111,5 @@ export const Ops = {
     Ops.plan = { ...p, sent: true }; Ops.changed(); return { ok: true, started: p.steps.length };
   },
 };
+// Phone alerts for a family's journey, from the security scan to the exit pod (src/journey.js).
+Ops.journeys = createJourneys(Ops.queue, () => ({ levels: Ops.params?.levels || 2, seats: Ops.params?.seats || 4, freeViewSeconds: Ops.params ? Ops.capacity().free : 120 }));

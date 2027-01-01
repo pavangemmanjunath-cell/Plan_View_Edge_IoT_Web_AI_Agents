@@ -108,7 +108,7 @@ test('gui: every tab opens its own view', async () => {
       const tab = page.locator(`.tabs a[href="${href}"]`);
       await tab.click();
       await page.waitForFunction(h => location.hash === h, href);
-      if (href !== '#assistant') assert.ok(await tab.getAttribute('aria-current'), name);
+      if (href !== '#assistant') await page.waitForFunction(h => document.querySelector(`.tabs a[href="${h}"]`)?.getAttribute('aria-current'), href, { timeout: 10000 }).catch(() => assert.fail(name));
       await page.screenshot({ path: `${SHOTS}gui-tab-${href.slice(1)}.png` });
     }
   } finally { await context.close(); }

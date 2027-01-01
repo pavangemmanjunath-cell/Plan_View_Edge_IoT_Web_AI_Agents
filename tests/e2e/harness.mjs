@@ -91,6 +91,7 @@ export function agentOf(tools) {
   const has = n => tools.some(t => t === n || t.endsWith(n));
   if (has('virtual_queue_agent')) return 'coordinator';
   if (has('get_arrivals')) return 'bus';
+  if (has('track_journey')) return 'journey';
   if (has('find_visit_times')) return 'queue';
   if (has('set_crowd_level')) return 'crowd';
   if (has('switch_device')) return 'energy';

@@ -37,6 +37,7 @@ export class AssistantMount {
     "restore_grid_power": {title: "Run every level again?", sentence: "Do this only when staff say that everyone is seated.", confirm: "Everyone is seated, run", decline: "Not yet"},
     "raise_test_alarms": {title: "Start this drill?", sentence: "Simulated pods will raise these alarms. The planner will suggest a response and wait for you.", confirm: "Start the drill", decline: "No drill"},
     "run_alarm_plan": {title: "Send the pods and teams?", sentence: "Each pod leaves by the lift below, and the team meets it there.", confirm: "Send them", decline: "Don't send"},
+    "send_journey_updates": {title: "Send journey alerts to the phone?", sentence: "The simulated phone on the My journey tab gets each stage of the visit. No real phone or message.", confirm: "Send the alerts", decline: "Not now"},
   };
 
   /**
@@ -67,6 +68,7 @@ export class AssistantMount {
       status.textContent = needsKey
         ? "To start, connect an AI model below. A free one works."
         : "Agents are connected to this page.";
+      if (needsKey) AssistantMount.linkConnectPage(status);
       if (!needsKey) {
         AssistantMount.greet();
       }
@@ -79,6 +81,14 @@ export class AssistantMount {
       console.error("Assistant startup failed", error);
       return null;
     }
+  }
+
+  /** Point to the page where a visitor connects their own key from any provider. */
+  static linkConnectPage(status) {
+    const link = document.createElement("a");
+    link.href = "connect.html";
+    link.textContent = "Or use your own key from any provider";
+    status.append(" ", link, ".");
   }
 
   /** Close the model settings once a model is connected, so the chat comes into view. */
@@ -263,6 +273,10 @@ export class AssistantMount {
       return !found.ok ? {refusal: found.reason} : found.status !== "valid" ? {refusal: `This pass is ${found.status}.`} : {"Pass": found.pass, "Date": found.date, "Hour": found.time, "People": String(found.people)};
     }
     if (action === "join_waiting_list") return {"Date": args.date, "People": String(args.people)};
+    if (action === "send_journey_updates") {
+      const check = Ops.journeys.check(args);
+      return check.ok ? {"Pass": check.pass, "Pod": check.pod, "Visit": check.visit, ...(check.practiceFault ? {"Drill": "the pod reports a fault"} : {})} : {refusal: check.reason};
+    }
     const status = Ops.status();
     if (!status.ok) return {refusal: status.reason};
     if (action === "set_crowd_level") return {"Now": `${status.crowd.arrivingPerHour} people an hour`, "New": `${args.peoplePerHour} people an hour`, "Gallery can serve": `${status.crowd.galleryCanServePerHour} an hour`};

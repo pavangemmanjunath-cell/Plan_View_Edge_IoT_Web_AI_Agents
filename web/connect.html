@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; form-action 'none'; base-uri 'self'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Connect your AI model</title><meta name="description" content="Use the agents with your own AI key from any provider. The key stays in your browser and goes only to the provider you choose.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="connect.css">
+</head><body>
+<header><h1>Connect your AI model</h1><p>The agents need an AI model to think with. Bring your own key from any provider: Anthropic (Claude), OpenAI, Google, Groq, OpenRouter, Otari, or any service that speaks the OpenAI chat format. <a href="./">Back to the site</a></p></header>
+<main>
+<section class="safe" aria-labelledby="safe-h">
+<h2 id="safe-h">What happens to your key</h2>
+<ul>
+<li><b>It never reaches this website's owner.</b> Your browser sends it straight to the provider you choose, over an encrypted https connection.</li>
+<li><b>By default it is forgotten</b> when you close this tab.</li>
+<li><b>If you want it remembered</b>, it is locked with a passphrase you choose (AES-GCM 256-bit, with a key derived by PBKDF2-SHA-256, 600,000 rounds). Only the locked form is kept on this device. Without the passphrase it cannot be read.</li>
+<li><b>Use a key made only for this</b>, with a spending limit, and delete it at the provider when you are done.</li>
+</ul>
+</section>
+
+<section id="unlock" class="card" hidden aria-labelledby="unlock-h">
+<h2 id="unlock-h">Unlock your saved key</h2>
+<p id="unlock-what"></p>
+<form id="unlock-form" autocomplete="off">
+<label for="unlock-pass">Passphrase</label>
+<input id="unlock-pass" type="password" autocomplete="current-password" required minlength="8">
+<div class="row"><button type="submit" class="solid">Unlock and start the agents</button><button type="button" id="forget-saved">Forget the saved key</button></div>
+</form>
+</section>
+
+<section class="card" aria-labelledby="form-h">
+<h2 id="form-h">Your provider and key</h2>
+<form id="key-form" autocomplete="off">
+<label for="provider">Provider</label>
+<select id="provider"></select>
+<p class="note" id="provider-note"></p>
+
+<div id="router-row"><label for="router">Provider address (OpenAI-compatible, ending in /v1 or similar)</label>
+<input id="router" type="url" inputmode="url" spellcheck="false" placeholder="https://api.example.com/v1"></div>
+
+<label for="model">Model</label>
+<input id="model" list="model-list" spellcheck="false" required>
+<datalist id="model-list"></datalist>
+
+<label for="key">API key</label>
+<div class="keyrow"><input id="key" type="password" autocomplete="off" spellcheck="false" required aria-describedby="key-note"><button type="button" id="show" aria-pressed="false">Show</button></div>
+<p class="note" id="key-note">Paste the key. We guess the provider from how the key starts. <a id="key-link" href="#" target="_blank" rel="noopener noreferrer">Get a key</a></p>
+
+<fieldset><legend>Keep the key</legend>
+<label class="opt"><input type="radio" name="keep" value="tab" checked> Only in this tab (forgotten when the tab closes)</label>
+<label class="opt"><input type="radio" name="keep" value="vault"> Remember on this device, locked with a passphrase</label>
+<div id="pass-row" hidden>
+<label for="pass">Passphrase (at least 8 characters)</label><input id="pass" type="password" autocomplete="new-password" minlength="8">
+<label for="pass2">Passphrase again</label><input id="pass2" type="password" autocomplete="new-password" minlength="8">
+</div>
+</fieldset>
+
+<div class="row"><button type="button" id="test">Test the key</button><button type="submit" class="solid">Save and start the agents</button></div>
+</form>
+<p id="result" role="status" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="clear-h">
+<h2 id="clear-h">Stop using your key</h2>
+<p>This removes the key from this tab and from this device. To cancel it everywhere, delete it on your provider's website.</p>
+<button type="button" id="forget-all">Forget my key on this device</button>
+<p id="forgot" role="status" aria-live="polite"></p>
+</section>
+<p class="note">A simulation. The agents only work with example numbers, and nothing you ask is stored by this site.</p>
+</main>
+<script type="module" src="connect.js"></script>
+</body></html>

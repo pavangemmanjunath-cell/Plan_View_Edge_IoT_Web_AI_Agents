@@ -9,7 +9,7 @@ This page explains how EqualView's AI agents run inside web browsers, which fram
 1. [The big picture](#1-the-big-picture)
 2. [Frameworks and technologies](#2-frameworks-and-technologies)
 3. [How a web browser agent is built on the framework](#3-how-a-web-browser-agent-is-built-on-the-framework)
-4. [The agents](#4-the-agents)
+4. [The agents](#4-the-agents), including [journey alerts](#42-journey-alerts-from-the-security-scan-to-the-exit-pod)
 5. [One request, step by step](#5-one-request-step-by-step)
 6. [Two websites, two organisations: the cross-site call](#6-two-websites-two-organisations-the-cross-site-call)
 7. [Reaching other websites: bridge, embed script and extension](#7-reaching-other-websites-bridge-embed-script-and-extension)
@@ -111,22 +111,80 @@ flowchart TB
   C --> E[energy_manager<br/>8 functions]
   C --> S[safety_dispatcher<br/>6 functions]
   C --> H[visitor_helper<br/>3 functions]
+  C --> JN[journey_notifier<br/>3 functions]
   C --> T[3 page reads<br/>get_live_status, gallery_capacity, show_on_page]
   C -. "partner network, by URL,<br/>after 'Allow'" .-> B[bus_desk_agent<br/>Arrival Bus Desk, 4 functions]
+  C -. "another team's network,<br/>after 'Allow'" .-> L[lingo_bridge<br/>Lingo Bridge, translation]
 ```
 
 | Agent | Website | What it does | Functions (those that ask first) |
 | --- | --- | --- | --- |
-| `site_coordinator` | EqualView | Talks to the visitor, in their language if the model supports it, and hands each request to the right agent or to the bus desk | 3 reads, 6 agents, the bus desk network |
+| `site_coordinator` | EqualView | Talks to the visitor, in their language if the model supports it, and hands each request to the right agent, to the bus desk or to Lingo Bridge | 3 reads, 7 agents, 2 partner networks |
 | `virtual_queue_agent` | EqualView | Quietest hour, free pass, when to leave home, next pod for a late family, gate checks | 9 (5) |
 | `crowd_planner` | EqualView | Forecasts a day, finds the smallest build that works, spreads a surge | 7 (2) |
 | `pod_optimizer` | EqualView | Plans one busy hour of pod departures by simulated annealing and simulated quantum annealing, on an ordinary computer | 2 (0) |
 | `energy_manager` | EqualView | Rests quiet levels, recovers braking energy, uses sun and wind first, runs power-cut drills | 8 (4) |
 | `safety_dispatcher` | EqualView | Plans lifts and response teams for several alarms at once. A person approves | 6 (3) |
 | `visitor_helper` | EqualView | Explains the visit and finds a pod | 3 (0) |
+| `journey_notifier` | EqualView | Follows a family from the security scan to the exit pod and sends the alerts to a sample phone: journey start and end, pod faults, visit time, CO2 saved | 3 (1) |
 | `bus_desk_agent` | Arrival Bus Desk | Reads arrivals and proposes a spaced timetable | 4 (2, on its own page only) |
+| `lingo_bridge` | Lingo Bridge, **run by another team** | Translates and localises a short phrase card, with its own `localizer` and `nuance_coach` agents | Its own; EqualView gets none of its writes |
 
-In Neuro SAN terms: `site_coordinator` is the **front man**; the six others are **specialist agents**; the page functions are the **toolbox**; and the Arrival Bus Desk is an **external agent network**, called by its URL. The browser runtime has no `sly_data` and no AAOSA routing. EqualView keeps private data, such as a pass code, on the page instead, and the coordinator routes with plain instructions. The proposed Python version in [contrib/neuro-san-studio/](contrib/neuro-san-studio/README.md) uses `sly_data` and AAOSA.
+In Neuro SAN terms: `site_coordinator` is the **front man**; the seven others are **specialist agents**; the page functions are the **toolbox**; and the Arrival Bus Desk and Lingo Bridge are **external agent networks**, called by their URLs. The browser runtime has no `sly_data` and no AAOSA routing. EqualView keeps private data, such as a pass code, on the page instead, and the coordinator routes with plain instructions. The proposed Python version in [contrib/neuro-san-studio/](contrib/neuro-san-studio/README.md) uses `sly_data` and AAOSA.
+
+### 4.1 Edge IoT, solar and wind energy, and pod monitoring
+
+The agents sit on top of a simulated site where small computers at the edge do the fast, local work. Everything here is simulated with assumed values.
+
+```mermaid
+flowchart LR
+  subgraph Edge["Edge, on every level and pod (simulated)"]
+    SEN["Sensors<br/>cameras, seat, belt, door, smoke,<br/>wheel counters, beacons, radar"] --> EC["Edge computer<br/>keeps a safe gap, stops a zone,<br/>runs on its own backup"]
+  end
+  subgraph Power["Power"]
+    SUN["Solar panels"] --> MIX["Site supply"]
+    WIND["Wind turbines"] --> MIX
+    GRID["Grid"] --> MIX
+    GEN["Standby generator"] -.-> MIX
+  end
+  EC --> LIVE["get_live_status, find_pod<br/>pods, levels, late pods, alarms"]
+  MIX --> EN["energy_manager<br/>plan_energy, plan_power_cut,<br/>list_devices, switch_device"]
+  LIVE --> POD["pod_optimizer and safety_dispatcher"]
+  LIVE --> EN
+```
+
+- **Local first.** An edge computer stops a level without asking the centre, and keeps pods braked and safe in a power cut.
+- **Sun and wind first.** `plan_energy` sizes solar panels and wind turbines for a day, shows each hour's sun, wind and grid share and the CO2, and rests levels the crowd does not need. `plan_power_cut` lists what runs on sun, wind and the standby generator when the grid fails.
+- **Devices under control, safety devices locked.** `list_devices` reads every device group; `switch_device` changes one only after the visitor confirms. Pod brakes, edge computers, exit lifts, emergency lights and cabin cameras cannot be switched off at all.
+- **Pods watched all day.** `get_live_status` and `find_pod` give pods, levels, late pods and alarms to the pod, safety and energy agents.
+
+### 4.2 Journey alerts: from the security scan to the exit pod
+
+`journey_notifier` follows one family's visit and sends each stage to a sample phone on the **My journey** tab. The rules are in `web/src/journey.js`; the agent only reports what the functions return. No real phone is contacted.
+
+```mermaid
+sequenceDiagram
+  participant V as Visitor
+  participant C as site_coordinator
+  participant J as journey_notifier
+  participant P as Page (journey.js)
+  participant F as Sample phone
+  V->>C: Send the journey alerts for my pass
+  C->>J: request with the pass code
+  J->>P: track_journey(pass)
+  P-->>J: stages, pod, level, visit time, CO2 saved
+  J->>P: send_journey_updates(pass, practiceFault)
+  P->>V: dialog "Send journey alerts to the phone?"
+  V->>P: Send the alerts
+  P->>F: visit starts, scan cleared, [pod changed], journey started, journey ended, visit complete
+  P-->>J: alerts, total visit minutes, CO2 saved
+  J-->>C: grounded summary
+  C-->>V: answer
+```
+
+- **Visit time:** arrive 5 minutes before the pod, 3 minutes for the security scan, the ride up and down from the engine's travel times for that level, the viewing time, and 4 minutes to walk out.
+- **Pod fault:** a pod that reports a fault at its self-check stops itself before anyone boards, and the family takes a spare pod at the same time. The visitor can run this as a drill.
+- **CO2:** the pod's electricity for the ride, less the share from sun and wind, against an assumed 80 g per person-km for a diesel shuttle.
 
 ## 5. One request, step by step
 
@@ -190,6 +248,27 @@ sequenceDiagram
 - **The visitor's model, the site's limits.** The partner network runs on the visitor's chosen model and within EqualView's step limit, so the partner cannot decide what the visitor pays for.
 - **Separate origins.** The two sites use different host names, even locally, so the visitor's key for one site is never readable by the other.
 
+### 6.1 Calling another team's network: Lingo Bridge
+
+The challenge's [connections map](https://worldwideagenticweb.org/connections-map/) shows entries that call each other's networks. EqualView's coordinator also calls **Lingo Bridge**, a translation site built by another team, at `https://lingo-bridge-271272218381.us-central1.run.app/lingo_bridge`. It was checked with the challenge's `check_partner.mjs` before it was added, and its origin is in `allowed_peers` in `web/agent-manifest.json`.
+
+```mermaid
+sequenceDiagram
+  actor V as Visitor
+  participant C as site_coordinator (EqualView)
+  participant RT as Runtime (EqualView's page)
+  participant L as lingo_bridge (another team's network)
+  V->>C: "Make a phrase card in Japanese: your pod leaves at 10:30 from Level 2"
+  C->>RT: call the Lingo Bridge URL /lingo_bridge
+  RT->>V: Consent card: contact Lingo Bridge on your behalf?
+  V-->>RT: Allow
+  RT->>L: run its network in this browser, on the visitor's model
+  L-->>C: the phrase card, from its localizer and nuance_coach agents
+  C-->>V: answer, with the partner's text
+```
+
+EqualView sends only the text and the language, never a name or pass code, and treats the reply as data. If the partner does not support a language or does not answer, the coordinator says so. The runtime gives each message 90 seconds; a slow model can run out of time on a partner call, so a fast model is a good choice for it.
+
 ## 7. Reaching other websites: bridge, embed script and extension
 
 ```mermaid
@@ -211,7 +290,7 @@ flowchart LR
 | The model acts on a misread request | Every change opens a confirmation dialog; a "no" changes nothing |
 | Safety devices | Switching off emergency lights or other safety devices is refused in code, without a dialog |
 | Contacting another organisation | A consent card first; reads only across sites |
-| AI keys | The visitor's key stays in the browser and goes only to the chosen provider. The site's key exists only on the server |
+| AI keys | The visitor's key stays in the browser and goes only to the chosen provider. On `connect.html` it is kept only in the tab, or encrypted with AES-GCM under a passphrase (PBKDF2-SHA-256, 600,000 rounds). The site's key exists only on the server |
 | Cost of the site's AI key | The gateway accepts only the two sites' origins and the agents' model, and caps each answer, each visitor and each day |
 | Scripts from elsewhere | A Content Security Policy allows scripts only from the site itself; the import map is pinned by its hash |
 | Server off or asleep | The page falls back to the same model in the browser within 2.5 seconds |
@@ -229,17 +308,23 @@ The browser tests use **Playwright**. They open both websites in a real Chromium
 | The queue agent books only after "yes" | coordinator, virtual queue agent | Nothing is booked while the dialog waits; the pass the agent names is the one the page shows |
 | A "no" changes nothing | coordinator, crowd planner | The crowd level stays the same |
 | A safety device cannot be switched off | coordinator, energy manager | Refused in code, and no dialog opens |
+| The journey agent sends the phone alerts only after "yes" | coordinator, journey notifier | Nothing reaches the phone while the dialog waits; a pod fault drill moves the family to a spare pod; the last alert gives the visit time and the CO2 saved |
+| The Connect your AI model page | — | A key from any provider reaches only that provider; no plaintext key is stored; the encrypted vault needs the passphrase; "Forget" removes it |
 | The bus desk agent changes its timetable only after "yes" | bus desk agent | The bus desk's own page changes only after its own confirmation |
 | Panel mode and the embed button | coordinator, virtual queue agent | A stand-in travel site opens the agents, and a booking still asks first |
 | GUI tests | — | Both pages, the 3D view, every tab, the phone layout, no blocked script |
 | Integration tests | — | The page uses the server when it is on and the browser model when it is off, with the same results |
 
 ```shell
-npm run test:e2e    # Playwright: 24 tests
-npm test            # unit, seeded simulation and documented-number tests: 38 tests
+npm run test:e2e    # Playwright: 28 tests
+npm test            # unit, seeded simulation, documented-number and key-page tests: 47 tests
 ```
 
 Screenshots from the Playwright run are in [assets/screenshots/](assets/screenshots/).
+
+### 9.1 Tested with a real AI model
+
+The agents were also run with a real model (Claude Sonnet 4.6 and Claude Haiku 5.5, the tester's own key, entered on `connect.html`) in Chromium, Firefox and WebKit. Several agents in one request, the bus desk call, the Lingo Bridge call, a booking with its dialog, the energy and device functions, pod monitoring, pod boarding, the safety planner and a crowd surge all returned grounded answers, and the pod brakes were refused with no dialog. The results are in the README's [Real-model testing](README.md#real-model-testing) table. The runtime gives each message 90 seconds, so a fast model is best for calls to another team's network.
 
 ## 10. Glossary of technical terms
 

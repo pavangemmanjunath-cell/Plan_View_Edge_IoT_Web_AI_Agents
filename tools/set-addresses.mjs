@@ -15,7 +15,7 @@ if (sitePays && !api) { console.error('--site-pays needs the address of the Pyth
 if (new URL(web).origin === new URL(bus).origin) { console.error('The two sites need different addresses.'); process.exit(2); }
 const hocon = 'web/equalview_control.hocon'; writeFileSync(at(hocon), read(hocon).split(`${old.bus}/arrival_bus_desk`).join(`${bus}/arrival_bus_desk`));
 for (const f of ['web/agent-manifest.json', 'bus-desk/agent-manifest.json']) {
-  const m = JSON.parse(read(f)); if (f.startsWith('web')) m.allowed_peers = [new URL(bus).origin];
+  const m = JSON.parse(read(f)); if (f.startsWith('web')) m.allowed_peers = [new URL(bus).origin, ...(m.allowed_peers || []).filter(o => o !== new URL(old.bus).origin && o !== new URL(bus).origin)];
   m.llm_router = { base_url: sitePays ? `${api}/ai/v1` : OTARI, ...(sitePays ? { publisher_funded: true } : {}), mock: false, byok_router: OTARI }; m.deployment.direct_byok = true; json(f, m);
 }
 writeFileSync(at('web/config.js'), `// Written by tools/set-addresses.mjs. The address of the Python server, or null to work without one.\nwindow.EQUALVIEW_API = ${JSON.stringify(api)};\n`);

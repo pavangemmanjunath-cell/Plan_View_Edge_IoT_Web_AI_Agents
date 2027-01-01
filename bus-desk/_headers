@@ -6,6 +6,9 @@
   X-Frame-Options: DENY
 /index.html
   X-Frame-Options: DENY
+/connect.html
+  X-Frame-Options: DENY
+  Cache-Control: no-store
 /agent-manifest.json
   Access-Control-Allow-Origin: *
 /arrival_bus_desk.network.json
@@ -21,4 +24,4 @@
 /runtime/sandbox-worker.js
   Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
 /live.html
-  Content-Security-Policy: frame-ancestors 'self' http://127.0.0.1:8080
+  Content-Security-Policy: frame-ancestors 'self' https://equalview.vercel.app

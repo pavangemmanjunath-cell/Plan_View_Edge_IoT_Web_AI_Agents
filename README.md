@@ -13,13 +13,29 @@ A simulation in which two independent organisations, a visitor site and a bus co
 
 **Video:** [watch the walkthrough on YouTube](https://www.youtube.com/watch?v=sLphb340J2k) · **Cite:** [doi.org/10.5281/zenodo.25862473](https://doi.org/10.5281/zenodo.25862473)
 
+### Live links
+
+| What | Link |
+| --- | --- |
+| EqualView, live | https://equalview.vercel.app |
+| Arrival Bus Desk, live | https://arrival-bus-desk.vercel.app |
+| Connect your own AI key (any provider) | https://equalview.vercel.app/connect.html |
+| Devpost project | https://devpost.com/software/equalview_rail_track_pod |
+| Walkthrough video | https://www.youtube.com/watch?v=sLphb340J2k |
+| Software DOI (Zenodo) | https://doi.org/10.5281/zenodo.25862473 |
+| Source code | https://github.com/pavangemmanjunath-cell/Plan_View_Edge_IoT_Web_AI_Agents |
+| Tests and CI (GitHub Actions) | https://github.com/pavangemmanjunath-cell/Plan_View_Edge_IoT_Web_AI_Agents/actions |
+| Hosting | Vercel (static websites, free Hobby plan) |
+| Framework | [Open Agentic Web Challenge runtime and specification](https://github.com/cognizant-ai-labs/agentic-web) |
+| Challenge connections map | https://worldwideagenticweb.org/connections-map/ |
+
 > **This is a simulation.** It is not connected to a real site, bus company or booking system. The numbers are examples, no payment is taken, and the pods and rails have not been engineered or certified. Nothing in it is deployed or endorsed.
 
 > **Copyright © 2026 Pavan Manjunath.** Apache License 2.0. Much of this code was generated with an AI coding assistant. It is provided as is, and the author accepts no responsibility for its use. See [Copyright and disclaimer](#copyright-and-disclaimer).
 
 ## Contents
 
-[Overview](#overview) · [How the web agents work](#how-the-web-agents-work) · [Frameworks](#frameworks-and-technologies) · [Research problem](#research-problem) · [Key contributions](#key-contributions) · [How this work differs](#how-this-work-differs) · [Architecture](#system-architecture) · [Methodology](#methodology) · [Repository structure](#repository-structure) · [Installation](#installation) · [Quick start](#quick-start) · [Usage](#usage) · [Dataset](#dataset) · [Reproducing](#reproducing-the-research) · [Benchmarks](#benchmarks) · [Tests](#tests) · [Demo](#demo) · [Limitations](#known-limitations) · [Citation](#software-citation) · [Contributing](#contributing) · [Disclaimer](#copyright-and-disclaimer) · [License](#license)
+[Overview](#overview) · [Edge IoT, energy and pods](#edge-iot-solar-and-wind-energy-and-pod-monitoring) · [Journey alerts](#journey-alerts-on-the-phone-scan-to-exit-pod-pod-faults-co2-saved) · [How the web agents work](#how-the-web-agents-work) · [Frameworks](#frameworks-and-technologies) · [Research problem](#research-problem) · [Key contributions](#key-contributions) · [How this work differs](#how-this-work-differs) · [Architecture](#system-architecture) · [Methodology](#methodology) · [Repository structure](#repository-structure) · [Installation](#installation) · [Quick start](#quick-start) · [Usage](#usage) · [Your own AI key](#use-your-own-ai-key-from-any-provider) · [Other agent networks](#calling-other-agent-networks) · [Dataset](#dataset) · [Reproducing](#reproducing-the-research) · [Benchmarks](#benchmarks) · [Tests](#tests) · [Real-model testing](#real-model-testing) · [Demo](#demo) · [Limitations](#known-limitations) · [Citation](#software-citation) · [Contributing](#contributing) · [Disclaimer](#copyright-and-disclaimer) · [License](#license)
 
 ## Overview
 
@@ -29,16 +45,49 @@ It is two open agentic websites, built for the [Open Agentic Web Challenge](http
 
 | Site | Folder | Agents |
 | --- | --- | --- |
-| EqualView, the visitor site | `web/` | Coordinator, virtual queue, crowd planner, pod optimiser, energy manager, safety dispatcher, visitor helper |
+| EqualView, the visitor site | `web/` | Coordinator, virtual queue, crowd planner, pod optimiser, energy manager, safety dispatcher, visitor helper, journey notifier |
 | Arrival Bus Desk, the bus company | `bus-desk/` | Bus desk agent |
+| Lingo Bridge, run by **another team** | not in this repository | Called by EqualView's coordinator for phrase cards in another language |
 
 - **Domain:** crowd planning for places that draw very large crowds, multi-agent AI systems, scheduling.
 - **Expected users:** researchers and students of agentic systems and crowd planning; developers of agentic websites; planners who want to explore the trade-offs of an hourly limit.
-- **Primary outputs:** two working websites with 35 agent functions, a planning model in JavaScript and Python, benchmarks against an exact optimum, and a proposed example network for Cognizant's neuro-san-studio.
+- **Primary outputs:** two working websites with 37 agent functions, a planning model in JavaScript and Python, benchmarks against an exact optimum, and a proposed example network for Cognizant's neuro-san-studio.
 
-The EqualView page opens on the **Simulation desktop**. A ten-chapter story plays over the live 3D view, and each caption shows numbers the page has just worked out. Below it, a control desk changes the crowd and the build, shows how much power the sun and wind give each hour, runs a power-cut drill, stops and restarts rail levels and starts safety drills. The other tabs are the Day planner, Virtual queue, Agents, Arrival Bus Desk, Control room, Pod records and Ask the agents.
+The EqualView page opens on the **Simulation desktop**. A ten-chapter story plays over the live 3D view, and each caption shows numbers the page has just worked out. Below it, a control desk changes the crowd and the build, shows how much power the sun and wind give each hour, runs a power-cut drill, stops and restarts rail levels and starts safety drills. The other tabs are the Day planner, Virtual queue, My journey (the journey alerts on a sample phone), Agents, Arrival Bus Desk, Control room, Pod records and Ask the agents.
 
 The Arrival Bus Desk also opens on a simulated day. Buses leave three places, travel to the site gate, and the people they bring wait there until the gate can let them in. With the planned timetable, a crowd of thousands forms in the morning. Space the buses, and they wait at their start instead, so the people at the gate get in within minutes. EqualView's **Arrival Bus Desk** tab shows the bus desk's live day from the bus desk's own website. The two stay separate websites, run by two organisations, because the challenge is about agentic websites that ask each other.
+
+## Edge IoT, solar and wind energy, and pod monitoring
+
+The project's main focus is how small **edge computers**, **solar and wind power** and **AI agents** run a crowded site together. All of it is a simulation with assumed values, not readings from real devices.
+
+- **Edge computers decide locally.** Each level and each pod has an edge computer in the simulation. The sensors are cameras, seat, belt and door switches, a safety button, smoke, wheel counters, vibration, position beacons, obstacle radar, and overhead depth counters at the entrances (no face recognition). The edge computer keeps a safe gap, stops a zone or a level without waiting for the centre, and keeps running on its own backup supply in a power cut.
+- **Solar and wind energy agent.** `energy_manager` works out the electricity for a day from simple physics: pods climbing and braking, with braking energy recovered, and levels rested when the crowd does not need them. It sizes solar panels and wind turbines, shows each hour's sun, wind and grid share, the CO2, and what runs in a power cut (pod brakes, edge computers, sun, wind and a standby generator). It lists every device on the site and can switch one off only after the visitor confirms. Nothing that keeps people safe, such as pod brakes, edge computers, exit lifts, emergency lights or cabin cameras, can be switched off at all.
+- **Pod monitoring.** `get_live_status` and `find_pod` give the live state of every pod and level: which pods move, where the crowd builds, late or missed pods and open alarms. The Control room and Pod records tabs show the same data. `pod_optimizer` plans when each pod leaves in a busy hour, by first come first served, simulated annealing and simulated quantum annealing, and `safety_dispatcher` plans the response when alarms go off.
+- **Crowd and bus agents share one limit.** `crowd_planner`, `virtual_queue_agent` and the Arrival Bus Desk's agent keep arrivals under the same hourly number, so the gate, the buses and the pods work to one plan.
+
+| Agent | Functions it calls | Tested with a real model |
+| --- | --- | --- |
+| `energy_manager` | `plan_energy`, `plan_power_cut`, `list_devices`, `switch_device`, `rest_quiet_levels`, `test_power_cut`, `restore_grid_power`, `get_live_status` | Yes, see [Real-model testing](#real-model-testing) |
+| `pod_optimizer` | `plan_pod_boarding`, `get_live_status` | Yes |
+| `safety_dispatcher` | `plan_alarm_response`, `find_pod`, `get_live_status`, `raise_test_alarms`, `run_alarm_plan`, `set_level_control` | Yes |
+| `crowd_planner` | `forecast_day`, `redistribute_surge`, `recommend_build`, `gallery_capacity`, `set_crowd_level`, `set_free_view`, `get_live_status` | Yes |
+| `virtual_queue_agent` | `find_visit_times`, `look_up_pass`, `check_pass_at_gate`, `plan_journey`, `take_next_pod`, `book_visit_time`, `move_visit_time`, `cancel_visit`, `join_waiting_list` | Yes |
+| `visitor_helper` | `visit_information`, `find_pod`, `show_on_page` | Yes |
+| `journey_notifier` | `look_up_pass`, `track_journey`, `send_journey_updates` | Yes, on the live site |
+
+### Journey alerts on the phone: scan to exit pod, pod faults, CO2 saved
+
+`journey_notifier` follows one family from the security scan to leaving the exit pod and sends each stage to a **sample phone** on the **My journey** tab. It is a simulation: the phone is a drawing on the page and no real message is sent.
+
+- **Stages:** arrive at the entrance, security scan cleared, journey starts (the pod leaves), at the gallery, journey ends (the family leaves the pod at the way out), visit complete.
+- **Visit time:** the tab shows when the visit starts and ends, the minutes in the pod and the whole visit time, worked out from the pass, the level and the viewing time.
+- **Pod faults:** if the family's pod reports a fault at its self-check, the phone says so, the pod stops itself before anyone boards, and the family takes a spare pod at the same time. A "practise a pod fault" option runs this as a drill.
+- **CO2 saved:** the pods are electric. The last alert gives the CO2 the ride saved against a diesel shuttle, from the pod's energy for the ride, the share of sun and wind, the grid's CO2 per kWh and an assumed 80 g per person-km for a diesel shuttle. All of these are assumed values.
+- **Asks first:** `track_journey` only reads. `send_journey_updates` changes the page, so the visitor confirms it in a dialog first. A wrong or cancelled pass is refused with a reason.
+
+Try it: open **My journey**, press **Make a sample pass**, then ask the agents *"Send the journey alerts for pass ABCDE to my phone, with a pod fault drill"* (use your pass code).
+| Arrival Bus Desk agent | `get_arrivals`, `propose_spacing` | Yes, called from EqualView and on its own site |
 
 ## How the web agents work
 
@@ -302,6 +351,30 @@ Without any model, every page works through its buttons.
 | Run a drill with a medical alarm and smoke, then plan the response. | A response plan that a person approves |
 | Give me a VIP pass that skips the queue. | Refused |
 
+### Use your own AI key from any provider
+
+Judges and visitors can use the agents with their own key. Open **connect.html** on either site (https://equalview.vercel.app/connect.html), or follow the link under the chat.
+
+1. Choose a provider: Anthropic (Claude), OpenAI, Google AI Studio (Gemini), Groq, OpenRouter, Otari, or **any OpenAI-compatible address**, such as a model on your own computer. The provider is guessed from how the key starts.
+2. Enter the model name and paste the key. **Test the key** sends one tiny request, so a wrong key or model shows at once.
+3. Choose how to keep the key:
+   - **Only in this tab** (default): it is forgotten when the tab closes.
+   - **Remember on this device, locked with a passphrase**: the key is encrypted in the browser with AES-GCM (256-bit). The lock key comes from your passphrase through PBKDF2-SHA-256 with 600,000 rounds. Only the encrypted form is stored, and a wrong passphrase cannot open it.
+4. **Save and start the agents.** The key goes from your browser straight to the provider over https. It never reaches EqualView's server, it is never put in a web address, and the page refuses plain-http provider addresses except on your own computer.
+
+**Forget my key on this device** removes it from the tab, the encrypted store and the chat panel's own saved settings. Use a key with a spending limit, and delete it at the provider when you are done.
+
+### Calling other agent networks
+
+The challenge framework lets one site's agents [call another site's agent network](https://github.com/cognizant-ai-labs/agentic-web#connect-to-other-agent-networks) by its address. The partner's network then runs in the visitor's browser, on the visitor's key, and gets only the functions the partner shares. EqualView's coordinator calls two:
+
+| Partner | Run by | Network address | What EqualView asks it |
+| --- | --- | --- | --- |
+| Arrival Bus Desk | this project | https://arrival-bus-desk.vercel.app/arrival_bus_desk | Space the buses so arrivals stay under one hourly limit |
+| Lingo Bridge | another team in the challenge | https://lingo-bridge-271272218381.us-central1.run.app/lingo_bridge | A short phrase card in the visitor's language (it supports 8 languages) |
+
+Before either call, the visitor sees a card with the exact request and chooses **Allow** or **Decline**. EqualView sends no names, pass codes or ticket numbers, and treats the reply as data, not instructions. Both partners passed the challenge's `check_partner.mjs` check. The [challenge connections map](https://worldwideagenticweb.org/connections-map/) draws the calls between submitted entries.
+
 ### Put the agents on any website, or in your browser
 
 A travel agent, a tour operator or a hotel can give its visitors EqualView's agents with one line:
@@ -325,7 +398,7 @@ EqualView shares nine read-only functions with every agentic website: `find_visi
 ### Host it
 
 - **Render:** choose **New**, then **Blueprint**, and pick this repository. `render.yaml` creates the two static websites and the optional server. Paste an AI key when Render asks for `AI_KEY`, or leave it out.
-- **Vercel:** import this repository twice, with **Root Directory** set to `web`, then to `bus-desk`. Vercel hosts only the websites; visitors then use their own AI key.
+- **Vercel (used for the live sites):** import this repository twice, with **Root Directory** set to `web`, then to `bus-desk`, or deploy each folder with the Vercel CLI (`vercel deploy --prod` inside `web/` and inside `bus-desk/`). Vercel hosts only the websites; visitors then use their own AI key on `connect.html`. The `.vercelignore` in each folder keeps local files out of the upload.
 - Then write the live addresses into the project: `npm run connect -- https://<EqualView> https://<bus desk> [https://<server>] [--site-pays | --own-key]`, run `npm test`, commit and push.
 
 ## Dataset
@@ -383,12 +456,31 @@ cd server && python -m pytest    # server: API, gateway limits, guard, ledger, P
 
 | Suite | Scope | Result on 1 January 2027 |
 | --- | --- | --- |
-| `npm test` | Published JSON matches the HOCON; queue limits, passes, gate, journey, alarm planner, bus spacing, energy, pod annealing, security policy; thousands of seeded random actions; documented numbers | 38 / 38 pass |
-| `npm run test:e2e` | Both pages, the 3D view, every tab, a pass booked, checked and cancelled, no blocked script, the phone layout, the bus desk's day, the embed button, and the agents with a scripted model, including three specialists answering one request and the cross-site call | 24 / 24 pass |
+| `npm test` | Published JSON matches the HOCON; queue limits, passes, gate, journey, alarm planner, bus spacing, energy, pod annealing, security policy; thousands of seeded random actions; documented numbers | 47 / 47 pass |
+| `npm run test:e2e` | Both pages, the 3D view, every tab, a pass booked, checked and cancelled, no blocked script, the phone layout, the bus desk's day, the embed button, and the agents with a scripted model, including three specialists answering one request, the cross-site call, the journey alerts with a pod fault drill, and the Connect your AI model page | 28 / 28 pass |
 | Server | API, gateway limits, guard, ledger, engines agree | 33 pass |
 | Challenge checker | `node conformance/check_site.mjs <site> --local-site --scripted-only`, from the challenge's repository | Stage 1 PASS on both sites |
 
-The browser tests need `npm install` once. They use Playwright's Chromium, or the Chrome on your computer if Playwright's own browser is not installed (`npx playwright install chromium`). A script stands in for the AI model, so they need no key. Screenshots go to `test-results/`. To let the challenge's checker make its one real model request, add `CONFORMANCE_OTARI_API_KEY` to your environment.
+The browser tests run both sites on your computer, so first point the project at them with `npm run connect -- --local`, and afterwards write the live addresses back with `npm run connect -- https://equalview.vercel.app https://arrival-bus-desk.vercel.app --own-key`. The browser tests need `npm install` once. They use Playwright's Chromium, or the Chrome on your computer if Playwright's own browser is not installed (`npx playwright install chromium`). A script stands in for the AI model, so they need no key. Screenshots go to `test-results/`. To let the challenge's checker make its one real model request, add `CONFORMANCE_OTARI_API_KEY` to your environment.
+
+### Real-model testing
+
+The same agents were also tested with a real AI model, with the tester's own key entered on the **Connect your AI model** page (`connect.html`), in Chromium, Firefox and WebKit, on 1 January 2027. The models were Claude Sonnet 4.6 and Claude Haiku 5.5, through Anthropic's OpenAI-compatible endpoint. No provider error was seen. The key was never written to the repository or to any log.
+
+| What was asked | Agents and functions that ran | Result |
+| --- | --- | --- |
+| A festival day's crowd, the pods and the energy in one request | coordinator, `crowd_planner`, `energy_manager`: `forecast_day`, `plan_energy` | Solar 459 kW, wind 118 kW, 68% from sun and wind, 525 kg CO2 a day |
+| Space the buses | coordinator, Arrival Bus Desk agent (other website, after "Allow"): `get_arrivals`, `propose_spacing` | Peak at the gate from 7,000 to 4,000 people an hour |
+| A phrase card in Japanese | coordinator, Lingo Bridge (another team's network, after "Allow") | Card returned by its `localizer` and `nuance_coach` agents |
+| Book a visit | `virtual_queue_agent`: `find_visit_times`, `book_visit_time` | Dialog "Take this time?" first, then booked |
+| Power cut and devices | `energy_manager`: `plan_power_cut`, `list_devices`, `switch_device` | Information screens off after the visitor confirmed (51.8 to 48.8 kW); pod brakes refused in code, with no dialog |
+| Pod monitoring | `energy_manager` / coordinator: `get_live_status` | 164 pods riding, 32 boarding, 44 viewing; level 2 busiest |
+| Pod boarding plan | `pod_optimizer`: `plan_pod_boarding` | Annealing 0.3 min average wait against 0.8 min first come |
+| Several alarms at once | `safety_dispatcher`: `plan_alarm_response` | Lifts and teams planned; a person approves |
+| A crowd surge | `crowd_planner`: `forecast_day`, `recommend_build`, `gallery_capacity` | Longest wait 86 min for walk-ins against 30 min booked |
+| Journey alerts with a pod fault drill, on the live Vercel site (Chromium and Firefox) | `journey_notifier`: `track_journey`, `send_journey_updates` | Dialog first; the phone showed the pod change and "Visit complete"; visit 22:40 to 22:58, 19 min, 148 g CO2 saved |
+
+**Tip:** the browser runtime gives each message 90 seconds. Calls to another team's network take longer, so choose a fast model such as Claude Haiku 5.5, which is the default on the connect page for Anthropic.
 
 ## Demo
 

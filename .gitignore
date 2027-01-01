@@ -14,3 +14,10 @@ docs/DEVPOST/*.mp4
 /docs/
 /film/
 /tools/devpost-images.mjs
+
+# Vercel CLI link folders (project ids only, not secret, but local)
+.vercel/
+
+# Vercel CLI files
+.env.local
+.env*.local

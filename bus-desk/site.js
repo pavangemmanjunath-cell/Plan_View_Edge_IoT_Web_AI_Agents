@@ -55,6 +55,7 @@ export class AssistantMount {
       status.textContent = needsKey
         ? "To start, connect an AI model below. A free one works."
         : "The agent is connected to this page.";
+      if (needsKey) AssistantMount.linkConnectPage(status);
       if (!needsKey) {
         AssistantMount.greet();
       }
@@ -65,6 +66,14 @@ export class AssistantMount {
       console.error("Assistant startup failed", error);
       return null;
     }
+  }
+
+  /** Point to the page where a visitor connects their own key from any provider. */
+  static linkConnectPage(status) {
+    const link = document.createElement("a");
+    link.href = "connect.html";
+    link.textContent = "Or use your own key from any provider";
+    status.append(" ", link, ".");
   }
 
   /** Close the model settings once a model is connected, so the chat comes into view. */
