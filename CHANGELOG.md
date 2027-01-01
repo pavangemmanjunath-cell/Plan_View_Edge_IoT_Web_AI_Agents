@@ -1,0 +1,44 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The full notes for each release are in [release-notes/](release-notes/v1.0.0.md).
+
+## [Unreleased]
+
+Planned as the first public release, **v1.0.0**. On release day, this heading becomes `## [1.0.0] - YYYY-MM-DD` with the real date.
+
+### Added
+
+- Two open agentic websites: EqualView (`web/`, seven agents, 31 page functions) and the Arrival Bus Desk (`bus-desk/`, one agent, 4 page functions). Both follow the Open Agentic Web Challenge specification.
+- A cross-site call: EqualView asks the bus desk by its network address, only after the visitor allows it.
+- Shared reads: nine EqualView functions and two bus desk functions that any agentic website may call.
+- The Simulation desktop entry page: a ten-chapter story over the live 3D view, and a control desk.
+- The bus desk's simulated day at the gate, and EqualView's Arrival Bus Desk tab.
+- Virtual queue with hourly and daily limits, passes, a gate check and travel advice.
+- Pod scheduling for one busy hour by first come, first served, simulated annealing and simulated quantum annealing on an ordinary computer, and the same problem as a QUBO.
+- An exact alarm-response planner for up to four alarms at once.
+- An energy estimate with sun and wind, and a power-cut plan.
+- `embed.js`, `plugin.html`, panel mode (`?panel=1`) and a Chrome and Edge extension in `extension/`.
+- An optional FastAPI server: AI gateway with limits, the planning model of the browser, and staff functions.
+- `examples/quick-start.mjs` (`npm run example`): the planning models in Node, with no browser, server or key.
+- `benchmarks/` (`npm run bench`, `benchmarks/exact_optimum.py`): the pod planners against an exact optimum, and bus spacing at 16 limits, with recorded results.
+- `tests/documented-numbers.test.mjs`: the numbers quoted in the documents must match the code.
+- `contrib/neuro-san-studio/`: a proposed example network for Cognizant's neuro-san-studio, with five Python coded tools and 12 tests. Not yet sent.
+- Community and research files: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `SUPPORT.md`, `AUTHORS.md`, `ROADMAP.md`, this changelog, and `ARCHITECTURE.md` with diagrams of how the web agents work, the frameworks used and a glossary.
+- GitHub issue forms, a pull request template and Dependabot settings.
+
+### Changed
+
+- `CITATION.cff` is now the only citation and Zenodo metadata file, with the author's ORCID.
+- The test workflow is now `.github/workflows/ci.yml`, and it also runs the quick-start example.
+- `package.json` version set to 1.0.0, to match the planned release.
+
+### Removed
+
+- `.zenodo.json`. Zenodo reads `CITATION.cff` instead. When both exist, Zenodo uses `.zenodo.json`, so keeping both would risk two different records.
+
+### Security
+
+- Both pages have a Content Security Policy that allows scripts only from the site itself. The import map's hash is pinned and tested.
+- The site's AI key exists only on the server. The gateway allows only the two sites' origins, and caps each answer, each visitor and each day.

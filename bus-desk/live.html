@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; frame-src 'self' https: http://127.0.0.1:* http://localhost:*; form-action 'self'; base-uri 'self'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arrival Bus Desk: live timetable</title><meta name="description" content="The Arrival Bus Desk's simulated day and timetable, for sites that show it in their own page.">
+<link rel="agent-manifest" href="agent-manifest.json"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<script type="module" src="js/page.js"></script><script type="module" src="js/sim.js"></script></head>
+<body class="live"><main><section class="desk"><div><p class="from">Arrival Bus Desk, a simulated bus company, on its own website</p><p>A simulated festival day: 653 buses bring 32,650 people to one hill site. Watch them arrive. Space them out, and nobody waits in a crowd at the gate.</p>
+<h2 id="head" aria-live="polite"></h2>
+<div class="sim"><dl class="hud"><div><dt>Time</dt><dd id="t-clock">05:30</dd></div><div><dt>Buses on the road</dt><dd id="t-road">0</dd></div><div><dt>Held at their start</dt><dd id="t-held">0</dd></div><div><dt>People at the gate</dt><dd id="t-gate">0</dd></div><div><dt>Wait to get in</dt><dd id="t-wait">0 min</dd></div></dl>
+<canvas id="sim" role="img" aria-label="Simulated day at the gate"></canvas>
+<div class="simbar"><button type="button" id="play" class="solid" aria-pressed="true">Pause</button><span class="speeds" role="group" aria-label="Speed"><button type="button" data-speed="slow" aria-pressed="false">Slow</button><button type="button" data-speed="normal" aria-pressed="true">Normal</button><button type="button" data-speed="fast" aria-pressed="false">Fast</button></span><label for="time">Time of day</label><input id="time" type="range" step="1"></div>
+<p id="simsum"></p><p class="key"><i class="k-bus"></i>Bus on the road <i class="k-held"></i>Held at its start <i class="k-ok"></i>Waits under 15 min <i class="k-mid"></i>15 to 45 min <i class="k-bad"></i>Over 45 min. One dot is one busload, 50 people.</p></div>
+<h3>Buses arriving each half hour</h3><div id="chart" role="img"></div>
+<form id="f"><label for="cap">Most people an hour the site can serve</label><input id="cap" type="number" min="500" max="50000" step="any" value="4000"><button>Space the buses</button><button type="button" id="reset">Planned timetable</button></form><p id="msg" role="status"></p></div></section></main></body></html>

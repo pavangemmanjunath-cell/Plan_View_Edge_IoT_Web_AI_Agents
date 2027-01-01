@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it."
+title: "EqualView: AI agents that keep visitors out of the crush"
+type: software
+authors:
+  - family-names: "Manjunath"
+    given-names: "Pavan"
+    orcid: "https://orcid.org/0000-0002-2694-8807"
+version: "1.0.0"
+repository-code: "https://github.com/pavangemmanjunath-cell/Plan_View_Edge_IoT_Web_AI_Agents"
+license: "Apache-2.0"
+abstract: >-
+  EqualView is a simulation of crowd planning for places that draw very large crowds. It is two open
+  agentic websites, a visitor site and a separate bus company, whose AI agents keep one hourly limit.
+  The agents run in the visitor's browser on the Open Agentic Web Challenge runtime, call grounded
+  page functions, and ask the visitor before any change and before one site contacts another. It
+  includes a virtual queue, bus spacing, pod scheduling by simulated annealing and by simulated quantum
+  annealing on an ordinary computer, an energy estimate, and an optional FastAPI server. All numbers
+  are example values from a simulation.
+keywords:
+  - open agentic web
+  - AI agents
+  - multi-agent systems
+  - crowd management
+  - virtual queue
+  - simulated annealing
+  - scheduling
+  - browser runtime
+  - Neuro SAN
+  - simulation
+references:
+  - type: software
+    title: "agentic-web: Open Agentic Web Challenge runtime and specification"
+    authors:
+      - name: "cognizant-ai-labs"
+    repository-code: "https://github.com/cognizant-ai-labs/agentic-web"
+    license: "Apache-2.0"

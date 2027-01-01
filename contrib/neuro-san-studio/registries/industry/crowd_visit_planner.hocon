@@ -1,0 +1,197 @@
+# Copyright © 2025-2026 Cognizant Technology Solutions Corp, www.cognizant.com.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# END COPYRIGHT
+# Contributed by Pavan Manjunath. Adapted from EqualView, an entry for the Open Agentic Web Challenge.
+{
+    include "registries/aaosa_basic.hocon",
+    include "registries/expertise_scoping_instructions.hocon",
+
+    "metadata": {
+        "description": "A fair, privacy-first visit planner for crowded places such as festivals, museums and stadiums. A front man hands each request to specialists, using AAOSA. Coded tools do every sum: quiet hours in a free virtual queue, what a daily limit means on a surge day, spacing buses so no hour overloads the gate, and planning one busy hour of departures by simulated annealing. The pass code of a booking travels only in sly_data, so the language model never sees it. Everything is a simulation of a made-up day.",
+        "tags": ["AAOSA", "tool", "sly_data", "crowd-management", "virtual-queue", "optimization", "simulated-annealing", "travel"],
+        "sample_queries": [
+            "We are 4 people. Which hour is quietest, and can you book it?",
+            "The daily limit is 90000. 70000 people booked and 110000 came. What happens to the rest?",
+            "Our gate lets in 4000 people an hour. Space the festival buses so nobody queues for long.",
+            "4000 people come in three bus waves in one hour and 2 levels run. When should each group start?",
+            "Can I pay to skip the queue?"
+        ]
+    },
+
+    include "config/llm_config.hocon",
+
+    "commondefs": {
+        "replacement_strings": {
+            "ground": """
+Facts come only from tool results and this conversation. If a result does not hold a fact, say you do not know.
+Never invent times, waits, counts or capacities. If a tool returns ok false, say its reason and what would work.
+Always make clear that this is a simulation of a made-up day. Nothing here books or controls a real place.
+Nobody can pay to go first. Never ask for a name, phone number or identity number.
+"""
+        }
+    },
+
+    "tools": [
+        # The front man: the only agent that talks to the visitor. It has no function parameters.
+        {
+            "name": "visit_planner",
+            "function": {
+                "description": "I help visitors and organisers plan a fair, calm visit to a crowded place: quiet hours and free passes, surge days, bus timetables, and busy-hour departures."
+            },
+            "instructions": ${expertise_scoping_instructions} """
+You plan visits to a crowded place for visitors and for the people who run it.
+{ground}
+Ask your specialists. Put every number and wish the visitor gave into the inquiry, because they cannot see this chat.
+When a pass is booked, tell the visitor that the code is on their screen. You never see it, so never make one up.
+""" ${aaosa_instructions},
+            # The pass code and the session's bookings are private data. Send only the pass back to the client.
+            "allow": {
+                "to_upstream": {
+                    "sly_data": {
+                        "visit_pass": true
+                    }
+                }
+            },
+            "tools": ["queue_desk", "crowd_planner", "bus_desk"]
+        },
+        {
+            "name": "queue_desk",
+            "function": ${aaosa_call}{
+                "description": "Handles the free virtual queue: the quietest hours with room for a group, and booking a pass for the hour a visitor chose."
+            },
+            "instructions": """
+You run the free virtual queue. Read FindVisitTimes before you name a time, and offer two or three.
+Call BookVisitTime only when the inquiry says the visitor chose that hour and the size of the group.
+{ground}
+""" ${aaosa_instructions},
+            "tools": ["FindVisitTimes", "BookVisitTime"]
+        },
+        {
+            "name": "crowd_planner",
+            "function": ${aaosa_call}{
+                "description": "Handles surge days against a daily limit, and plans the departures of one busy hour by simulated annealing, compared with first come first served."
+            },
+            "instructions": """
+You plan crowds. For a day with a limit, bookings and arrivals, call SurgeArithmetic and say what it assumes.
+For when groups should start in a busy hour, call DepartureAnnealer and compare both plans: average and longest
+wait, groups waiting ten minutes or more, and how full the fullest level gets. Never plan departures yourself.
+{ground}
+""" ${aaosa_instructions},
+            "tools": ["SurgeArithmetic", "DepartureAnnealer"]
+        },
+        {
+            "name": "bus_desk",
+            "function": ${aaosa_call}{
+                "description": "Handles buses that bring people to the gate: the busiest hour, and a timetable that holds buses at their start so no hour brings more people than the gate can let in."
+            },
+            "instructions": """
+You space buses. Call BusSpacer with the gate's limit per hour, and with the visitor's buses if they gave them.
+Report the busiest hour and the longest gate queue before and after, how many buses are held and for how long.
+The timetable is a proposal for a person to approve.
+{ground}
+""" ${aaosa_instructions},
+            "tools": ["BusSpacer"]
+        },
+
+        # Coded tools. Each returns {"ok": false, "reason": ...} and changes nothing when it cannot help.
+        {
+            "name": "FindVisitTimes",
+            "function": {
+                "description": "Returns the three quietest hours of the made-up day that have room for a group, and the full hours.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "people": {"type": "integer", "description": "People in the group, 1 to 10."}
+                    },
+                    "required": ["people"]
+                }
+            },
+            "class": "visit_pass_desk.FindVisitTimes"
+        },
+        {
+            "name": "BookVisitTime",
+            "function": {
+                "description": "Books a free pass for the hour the visitor chose. The pass code goes to the visitor's screen, not to you.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "people": {"type": "integer", "description": "People in the group, 1 to 10."},
+                        "time": {"type": "string", "description": "The chosen hour as HH:00, from 04:00 to 19:00."}
+                    },
+                    "required": ["people", "time"]
+                }
+            },
+            "class": "visit_pass_desk.BookVisitTime"
+        },
+        {
+            "name": "SurgeArithmetic",
+            "function": {
+                "description": "Works out what a daily limit means when more people come than booked: who gets a place that day and who is offered another day.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "booked": {"type": "integer", "description": "People booked for the day."},
+                        "arrived": {"type": "integer", "description": "People who came on the day."},
+                        "daily_limit": {"type": "integer", "description": "The most people allowed in one day."}
+                    },
+                    "required": ["booked", "arrived", "daily_limit"]
+                }
+            },
+            "class": "surge_arithmetic.SurgeArithmetic"
+        },
+        {
+            "name": "DepartureAnnealer",
+            "function": {
+                "description": "Plans when each group starts in one busy hour, and on which level, by simulated annealing, and compares it with first come first served.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "people": {"type": "integer", "description": "People arriving in the hour, 200 to 9000."},
+                        "levels": {"type": "integer", "description": "Levels that run, 1 to 6. Default 2."},
+                        "arrival": {"type": "string", "enum": ["buses", "steady"], "description": "Three bus waves, or steady."}
+                    },
+                    "required": ["people"]
+                }
+            },
+            "class": "departure_annealer.DepartureAnnealer"
+        },
+        {
+            "name": "BusSpacer",
+            "function": {
+                "description": "Proposes a bus timetable that keeps arrivals at the gate within its hourly limit, and simulates the gate queue before and after.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "limit_per_hour": {"type": "integer", "description": "People the gate lets in each hour, 500 to 50000."},
+                        "buses": {
+                            "type": "array",
+                            "description": "Optional. The buses as groups. Without it, a made-up festival day is used.",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "from": {"type": "string", "description": "Where the buses start."},
+                                    "time": {"type": "string", "description": "Arrival at the gate, HH:MM on the half hour."},
+                                    "buses": {"type": "integer", "description": "Buses in this group."}
+                                }
+                            }
+                        }
+                    },
+                    "required": ["limit_per_hour"]
+                }
+            },
+            "class": "bus_spacer.BusSpacer"
+        }
+    ]
+}

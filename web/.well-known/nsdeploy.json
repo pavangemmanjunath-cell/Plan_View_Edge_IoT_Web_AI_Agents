@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "equalview_control",
+      "front_man": "site_coordinator",
+      "aliases": [
+        "equalview_control",
+        "site_coordinator"
+      ],
+      "url": "equalview_control"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

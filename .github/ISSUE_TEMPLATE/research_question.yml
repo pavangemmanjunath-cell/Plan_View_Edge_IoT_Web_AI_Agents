@@ -1,0 +1,23 @@
+name: Research question
+description: A question about the models, assumptions, benchmarks or reproducing a result.
+labels: [research]
+body:
+  - type: textarea
+    id: question
+    attributes: { label: "Research question" }
+    validations: { required: true }
+  - type: dropdown
+    id: component
+    attributes:
+      label: Relevant component
+      options: [Virtual queue, Bus spacing, Day simulation, Pod planner (annealing), Alarm-response planner, Energy estimate, Agents and cross-site calls, AI gateway, Benchmarks, Other]
+    validations: { required: true }
+  - type: textarea
+    id: hypothesis
+    attributes: { label: "Hypothesis", description: "What you expect, and why." }
+  - type: textarea
+    id: reproduction
+    attributes: { label: "Experiment or reproduction details", description: "Commands, seeds, problem sizes, versions, and the results you got." }
+  - type: textarea
+    id: references
+    attributes: { label: "References", description: "Published work that is relevant, if any." }

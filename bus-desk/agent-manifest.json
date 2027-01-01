@@ -1,0 +1,79 @@
+{
+  "brand": "Arrival Bus Desk agent",
+  "networks": [
+    {
+      "name": "arrival_bus_desk",
+      "front_man": "bus_desk_agent",
+      "hocon": "./arrival_bus_desk.network.json",
+      "description": "See when buses bring visitors, and space departures so that arrivals fit what the site can serve.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "When do most people arrive?",
+        "The site can take 4000 people an hour. Space the buses to fit.",
+        "Apply that timetable.",
+        "Put the timetable back as planned.",
+        "Can you book me a seat?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no other site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "arrival_bus_desk",
+    "front_man": "bus_desk_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#176f70"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "arrival_bus_desk",
+        "front_man": "bus_desk_agent",
+        "aliases": [
+          "arrival_bus_desk",
+          "bus_desk_agent"
+        ],
+        "url": "arrival_bus_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_arrivals",
+      "propose_spacing",
+      "apply_spacing",
+      "reset_timetable"
+    ]
+  }
+}

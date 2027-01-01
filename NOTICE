@@ -1,0 +1,19 @@
+EqualView: AI agents that keep visitors out of the crush
+Copyright © 2026 Pavan Manjunath
+
+The concept, design, text and code of EqualView are the original work of
+Pavan Manjunath, built with AI coding assistance. Licensed under the Apache License,
+Version 2.0. Anyone who redistributes this work, changed or not, must keep this
+NOTICE and the copyright line above.
+
+This product includes software from cognizant-ai-labs/agentic-web and nsdeploy
+(the browser runtime in web/runtime/ and bus-desk/runtime/, and the scripts in
+tools/agentify/), licensed under the Apache License, Version 2.0.
+
+It includes React, htm and three.js in web/vendor/, and the Mukta and Baloo Tamma 2
+fonts in web/fonts/, each under its own licence, kept next to it.
+
+Disclaimer: much of this code was generated with an AI coding assistant and reviewed by
+the author. It is a research simulation, provided "AS IS" without warranties of any kind
+(Apache License 2.0, sections 7 and 8). The author accepts no responsibility or liability
+for any use of it. Do not use it to run a real site, crowd, transport or safety system.

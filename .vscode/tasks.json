@@ -1,0 +1,6 @@
+{ "version": "2.0.0", "tasks": [
+  { "label": "Start everything", "type": "shell", "command": "npm start", "windows": { "command": ".\\start.bat" }, "isBackground": true, "problemMatcher": [] },
+  { "label": "Rebuild agent files", "type": "npm", "script": "build", "problemMatcher": [] },
+  { "label": "Test the websites", "type": "npm", "script": "test", "group": { "kind": "test", "isDefault": true }, "problemMatcher": [] },
+  { "label": "Test the server", "type": "shell", "options": { "cwd": "${workspaceFolder}/server" }, "command": ".venv/bin/python -m pip install -q -r requirements-dev.txt && .venv/bin/python -m pytest -q", "windows": { "command": "cmd /c \".venv\\Scripts\\python -m pip install -q -r requirements-dev.txt && .venv\\Scripts\\python -m pytest -q\"" }, "problemMatcher": [] }
+] }
