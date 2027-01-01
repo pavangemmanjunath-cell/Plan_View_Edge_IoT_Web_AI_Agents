@@ -6,7 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-Planned as the first public release, **v1.0.0**. On release day, this heading becomes `## [1.0.0] - YYYY-MM-DD` with the real date.
+### Added
+
+- The Zenodo DOI [10.5281/zenodo.25862473](https://doi.org/10.5281/zenodo.25862473) in the README, `CITATION.cff` and the release notes, with a BibTeX entry.
+- A link to the walkthrough video on YouTube.
+
+## [1.0.0] - 2027-01-01
+
+First public release: GitHub release `Release_v01`, archived on Zenodo as [10.5281/zenodo.25862473](https://doi.org/10.5281/zenodo.25862473).
 
 ### Added
 

@@ -6,8 +6,12 @@ A simulation in which two independent organisations, a visitor site and a bus co
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 ![Node.js 22 or newer](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)
 ![Python 3.10 or newer](https://img.shields.io/badge/python-%3E%3D3.10-blue.svg)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25862473.svg)](https://doi.org/10.5281/zenodo.25862473)
+[![Video on YouTube](https://img.shields.io/badge/video-YouTube-red.svg)](https://www.youtube.com/watch?v=sLphb340J2k)
 
 ![Three specialist agents answer one request in EqualView's chat, beside the live 3D view](assets/screenshots/agent-three-specialists.png)
+
+**Video:** [watch the walkthrough on YouTube](https://www.youtube.com/watch?v=sLphb340J2k) · **Cite:** [doi.org/10.5281/zenodo.25862473](https://doi.org/10.5281/zenodo.25862473)
 
 > **This is a simulation.** It is not connected to a real site, bus company or booking system. The numbers are examples, no payment is taken, and the pods and rails have not been engineered or certified. Nothing in it is deployed or endorsed.
 
@@ -388,6 +392,8 @@ The browser tests need `npm install` once. They use Playwright's Chromium, or th
 
 ## Demo
 
+**Video:** [EqualView walkthrough on YouTube](https://www.youtube.com/watch?v=sLphb340J2k).
+
 Screenshots taken by the Playwright tests, in [assets/screenshots/](assets/screenshots/):
 
 | Simulation desktop | Three agents answer one request |
@@ -426,7 +432,23 @@ Associated publication information will be added when available.
 
 ## Software citation
 
-Cite this repository with the metadata in [CITATION.cff](CITATION.cff), or with GitHub's **Cite this repository** button. A software DOI will be added here after the first release is archived on Zenodo.
+The code and the concepts in it are archived on Zenodo with a DOI. Please cite:
+
+> Manjunath, P. (2027). *EqualView: AI agents that keep visitors out of the crush* (Release_v01) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25862473
+
+```bibtex
+@software{manjunath_2027_equalview,
+  author    = {Manjunath, Pavan},
+  title     = {EqualView: AI agents that keep visitors out of the crush},
+  version   = {Release_v01},
+  year      = {2027},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25862473},
+  url       = {https://doi.org/10.5281/zenodo.25862473}
+}
+```
+
+The same metadata is in [CITATION.cff](CITATION.cff), which GitHub's **Cite this repository** button reads.
 
 ## Research impact and adoption
 

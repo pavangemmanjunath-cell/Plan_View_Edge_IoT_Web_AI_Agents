@@ -6,7 +6,10 @@ authors:
   - family-names: "Manjunath"
     given-names: "Pavan"
     orcid: "https://orcid.org/0000-0002-2694-8807"
-version: "1.0.0"
+version: "Release_v01"
+doi: "10.5281/zenodo.25862473"
+date-released: "2027-01-01"
+url: "https://doi.org/10.5281/zenodo.25862473"
 repository-code: "https://github.com/pavangemmanjunath-cell/Plan_View_Edge_IoT_Web_AI_Agents"
 license: "Apache-2.0"
 abstract: >-
@@ -28,6 +31,10 @@ keywords:
   - browser runtime
   - Neuro SAN
   - simulation
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25862473"
+    description: "Zenodo archive of the Release_v01 release"
 references:
   - type: software
     title: "agentic-web: Open Agentic Web Challenge runtime and specification"
