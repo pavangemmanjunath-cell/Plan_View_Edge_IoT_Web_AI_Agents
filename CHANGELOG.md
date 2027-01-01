@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - A browser test that checked a tab before it had rendered.
+- The Agents tab stopped the page when an agent it did not show started working. It now shows the journey agent, and ignores any agent it does not know.
 
 ## [1.0.0] - 2027-01-01
 

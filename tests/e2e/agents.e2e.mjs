@@ -229,3 +229,37 @@ test('agents: the journey agent sends the phone alerts only after the visitor sa
     await page.screenshot({ path: `${SHOTS}agent-journey-phone.png` });
   } catch (e) { await keep(`agent-fail-${Date.now()}`, page, log, e); throw e; } finally { await context.close(); }
 });
+
+test('agents: asked from the Agents tab, the journey agent lights up on the map and still fills the phone', async () => {
+  const code = t => /\b([A-Z0-9]{5})\b/.exec(t)?.[1];
+  const { context, page, log } = await visit({
+    coordinator: handTo('journey_notifier'),
+    journey: ({ ask: text, results }) => {
+      if (results.length === 0) return { call: { name: 'track_journey', args: { pass: code(text) } } };
+      if (results.length === 1) return { call: { name: 'send_journey_updates', args: { pass: code(text), practiceFault: true } } };
+      const r = results[1].json;
+      return { say: r?.ok ? `Alerts sent. Visit ${r.visitStarts} to ${r.visitEnds}, ${r.totalVisitMinutes} min, CO2 saved ${r.co2SavedGrams} g.` : `Not sent: ${results[1].text}` };
+    },
+  }, `${WEB}/#journey`);
+  try {
+    const errors = []; page.on('pageerror', e => errors.push(e.message));
+    await page.getByRole('button', { name: 'Make a sample pass' }).click();
+    const pass = (await page.locator('.journey .row button[aria-pressed=true] b').innerText()).trim();
+    assert.match(pass, /^[A-Z0-9]{5}$/);
+    await page.evaluate(() => { location.hash = 'agents'; }); await page.locator('.amap .node', { hasText: 'Journey alerts' }).waitFor();
+    await ask(page, `Send the journey alerts for pass ${pass} to my phone, with a pod fault drill.`);
+    await review(page).waitFor({ state: 'visible', timeout: 60000 });
+    assert.match(await review(page).innerText(), /Send journey alerts to the phone\?/);
+    assert.equal(await page.locator('.phone .alert').count(), 0, 'nothing is sent while the dialog waits');
+    await review(page).getByRole('button', { name: 'Send the alerts' }).click();
+    await chatShows(page, /Alerts sent\. Visit \d\d:\d\d to \d\d:\d\d/);
+    await page.locator('.phone .alert.done').waitFor({ timeout: 30000 });
+    const phone = await page.locator('.phone').innerText();
+    for (const t of ['Your visit starts', 'Security scan cleared', 'Pod changed', 'Journey started', 'Journey ended', 'Visit complete']) assert.match(phone, new RegExp(t));
+    assert.match(phone, /saved about \d+ g of CO2/);
+    assert.ok(page.url().endsWith('#journey'));
+    const track = log.filter(e => e.agent === 'journey').at(-1).results[0].json;
+    assert.equal(track.pass, pass);
+    assert.deepEqual(errors, [], 'no page error while the agent works from another tab');
+  } catch (e) { await keep(`agent-fail-${Date.now()}`, page, log, e); throw e; } finally { await context.close(); }
+});

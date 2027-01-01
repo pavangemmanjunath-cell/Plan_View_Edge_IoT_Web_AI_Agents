@@ -316,7 +316,7 @@ The browser tests use **Playwright**. They open both websites in a real Chromium
 | Integration tests | — | The page uses the server when it is on and the browser model when it is off, with the same results |
 
 ```shell
-npm run test:e2e    # Playwright: 28 tests
+npm run test:e2e    # Playwright: 29 tests
 npm test            # unit, seeded simulation, documented-number and key-page tests: 47 tests
 ```
 

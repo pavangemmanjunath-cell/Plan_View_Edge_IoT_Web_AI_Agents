@@ -457,7 +457,7 @@ cd server && python -m pytest    # server: API, gateway limits, guard, ledger, P
 | Suite | Scope | Result on 1 January 2027 |
 | --- | --- | --- |
 | `npm test` | Published JSON matches the HOCON; queue limits, passes, gate, journey, alarm planner, bus spacing, energy, pod annealing, security policy; thousands of seeded random actions; documented numbers | 47 / 47 pass |
-| `npm run test:e2e` | Both pages, the 3D view, every tab, a pass booked, checked and cancelled, no blocked script, the phone layout, the bus desk's day, the embed button, and the agents with a scripted model, including three specialists answering one request, the cross-site call, the journey alerts with a pod fault drill, and the Connect your AI model page | 28 / 28 pass |
+| `npm run test:e2e` | Both pages, the 3D view, every tab, a pass booked, checked and cancelled, no blocked script, the phone layout, the bus desk's day, the embed button, and the agents with a scripted model, including three specialists answering one request, the cross-site call, the journey alerts with a pod fault drill, and the Connect your AI model page | 29 / 29 pass |
 | Server | API, gateway limits, guard, ledger, engines agree | 33 pass |
 | Challenge checker | `node conformance/check_site.mjs <site> --local-site --scripted-only`, from the challenge's repository | Stage 1 PASS on both sites |
 
@@ -479,6 +479,8 @@ The same agents were also tested with a real AI model, with the tester's own key
 | Several alarms at once | `safety_dispatcher`: `plan_alarm_response` | Lifts and teams planned; a person approves |
 | A crowd surge | `crowd_planner`: `forecast_day`, `recommend_build`, `gallery_capacity` | Longest wait 86 min for walk-ins against 30 min booked |
 | Journey alerts with a pod fault drill, on the live Vercel site (Chromium and Firefox) | `journey_notifier`: `track_journey`, `send_journey_updates` | Dialog first; the phone showed the pod change and "Visit complete"; visit 22:40 to 22:58, 19 min, 148 g CO2 saved |
+
+**Many questions in one chat, on the live site.** On 1 January 2027, one chat on https://equalview.vercel.app (Claude Haiku 5.5, Chromium) took 14 questions in a row: the journey alerts, a three-agent festival-day question (`crowd_planner`, `pod_optimizer` and `energy_manager` together), the bus desk, Lingo Bridge, a booking, a pass look-up, an alarm plan, pod boarding, energy, a power cut, devices, the pod brakes and a crowd surge. Every question reached the right agent and 61 model calls had no error. For the pod brakes, the coordinator refused by itself without asking `energy_manager`: the right answer, with no dialog, by a shorter route.
 
 **Tip:** the browser runtime gives each message 90 seconds. Calls to another team's network take longer, so choose a fast model such as Claude Haiku 5.5, which is the default on the connect page for Anthropic.
 

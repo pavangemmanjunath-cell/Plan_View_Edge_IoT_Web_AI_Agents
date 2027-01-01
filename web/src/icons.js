@@ -8,6 +8,7 @@ export const ICONS = {
   energy_manager: 'M13 2L5 14h6l-1 8l8-12h-6z',
   safety_dispatcher: 'M12 3l8 3v6c0 5-4 8-8 9c-4-1-8-4-8-9V6zM8.500 12l2.500 2.500l4.500-4.500',
   visitor_helper: 'M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5',
+  journey_notifier: 'M7 2h10v20H7zM10 19h4M10 6l3 3l-3 3',
   arrival_bus_desk: 'M4 5h16v12H4zM4 11h16M12 5v6M7 17v3M17 17v3',
   functions: 'M9 4c-3 0-3 2-3 4s0 4-3 4c3 0 3 2 3 4s0 4 3 4M15 4c3 0 3 2 3 4s0 4 3 4c-3 0-3 2-3 4s0 4-3 4',
 };
