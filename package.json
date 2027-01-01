@@ -1,0 +1,29 @@
+{
+  "name": "equalview-agentic",
+  "version": "1.0.0",
+  "description": "AI agents that keep visitors out of the crush. Two open agentic websites that share one hourly limit.",
+  "author": "Pavan Manjunath",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node tools/start.mjs",
+    "connect": "node tools/set-addresses.mjs",
+    "build": "node tools/build.mjs",
+    "test": "node tools/build.mjs --check && node --test \"tests/*.test.mjs\"",
+    "test:e2e": "node --test --test-concurrency=1 \"tests/e2e/*.e2e.mjs\"",
+    "test:all": "npm test && npm run test:e2e",
+    "example": "node examples/quick-start.mjs",
+    "bench": "node benchmarks/run.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pavangemmanjunath-cell/Plan_View_Edge_IoT_Web_AI_Agents.git"
+  }
+}

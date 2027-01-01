@@ -1,0 +1,44 @@
+name: Bug report
+description: Something does not work as the documents say.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting. Do not include API keys, passwords or personal data. For a security problem, use SECURITY.md instead.
+  - type: textarea
+    id: description
+    attributes: { label: "Description", description: "What is wrong, in a sentence or two." }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: "Version or commit", placeholder: "v1.0.0, or a commit hash" }
+    validations: { required: true }
+  - type: dropdown
+    id: part
+    attributes:
+      label: Part
+      options: [EqualView website, Arrival Bus Desk website, AI agents or chat, Python server, Embed script or extension, Tests or benchmarks, Documentation, Other]
+    validations: { required: true }
+  - type: input
+    id: environment
+    attributes: { label: "Environment", placeholder: "Windows 11, Chrome 140, Node 22, Python 3.13" }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: "Steps to reproduce", placeholder: "1. Open ...\n2. Ask the agents ...\n3. ..." }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: "Expected behaviour" }
+    validations: { required: true }
+  - type: textarea
+    id: actual
+    attributes: { label: "Actual behaviour" }
+    validations: { required: true }
+  - type: textarea
+    id: logs
+    attributes: { label: "Logs", description: "Browser console or server output. Remove any key or personal data first.", render: text }
+  - type: textarea
+    id: context
+    attributes: { label: "Additional context" }

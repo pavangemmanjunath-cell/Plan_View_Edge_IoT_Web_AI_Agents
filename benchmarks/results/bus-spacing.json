@@ -1,0 +1,283 @@
+{
+  "note": "Synthetic problems from a simulation. Not measurements of any real place, bus company or crowd.",
+  "environment": {
+    "date": "2027-01-01",
+    "node": "v24.20.0",
+    "platform": "win32 x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1355U"
+  },
+  "results": [
+    {
+      "limitPeoplePerHour": 2500,
+      "everyBusFits": true,
+      "busiestHourBefore": 7000,
+      "busiestHourAfter": 2500,
+      "busesHeld": 551,
+      "averageHoldMinutes": 102,
+      "longestHoldMinutes": 210,
+      "gateBefore": {
+        "peopleWaiting": 8650,
+        "waitMinutes": 208
+      },
+      "gateAfter": {
+        "peopleWaiting": 92,
+        "waitMinutes": 2
+      }
+    },
+    {
+      "limitPeoplePerHour": 3000,
+      "everyBusFits": true,
+      "busiestHourBefore": 7000,
+      "busiestHourAfter": 3000,
+      "busesHeld": 518,
+      "averageHoldMinutes": 69,
+      "longestHoldMinutes": 150,
+      "gateBefore": {
+        "peopleWaiting": 6900,
+        "waitMinutes": 138
+      },
+      "gateAfter": {
+        "peopleWaiting": 50,
+        "waitMinutes": 1
+      }
+    },
+    {
+      "limitPeoplePerHour": 3500,
+      "everyBusFits": true,
+      "busiestHourBefore": 7000,
+      "busiestHourAfter": 3500,
+      "busesHeld": 406,
+      "averageHoldMinutes": 53,
+      "longestHoldMinutes": 120,
+      "gateBefore": {
+        "peopleWaiting": 5650,
+        "waitMinutes": 97
+      },
+      "gateAfter": {
+        "peopleWaiting": 92,
+        "waitMinutes": 2
+      }
+    },
+    {
+      "limitPeoplePerHour": 4000,
+      "everyBusFits": true,
+      "busiestHourBefore": 7000,
+      "busiestHourAfter": 4000,
+      "busesHeld": 358,
+      "averageHoldMinutes": 45,
+      "longestHoldMinutes": 90,
+      "gateBefore": {
+        "peopleWaiting": 5000,
+        "waitMinutes": 75
+      },
+      "gateAfter": {
+        "peopleWaiting": 133,
+        "waitMinutes": 2
+      }
+    },
+    {
+      "limitPeoplePerHour": 4500,
+      "everyBusFits": true,
+      "busiestHourBefore": 7000,
+      "busiestHourAfter": 4500,
+      "busesHeld": 313,
+      "averageHoldMinutes": 42,
+      "longestHoldMinutes": 90,
+      "gateBefore": {
+        "peopleWaiting": 4750,
+        "waitMinutes": 63
+      },
+      "gateAfter": {
+        "peopleWaiting": 125,
+        "waitMinutes": 2
+      }
+    },
+    {
+      "limitPeoplePerHour": 5000,
+      "everyBusFits": true,
+      "busiestHourBefore": 7000,
+      "busiestHourAfter": 5000,
+      "busesHeld": 269,
+      "averageHoldMinutes": 40,
+      "longestHoldMinutes": 60,
+      "gateBefore": {
+        "peopleWaiting": 4500,
+        "waitMinutes": 54
+      },
+      "gateAfter": {
+        "peopleWaiting": 83,
+        "waitMinutes": 1
+      }
+    },
+    {
+      "limitPeoplePerHour": 5500,
+      "everyBusFits": true,
+      "busiestHourBefore": 7000,
+      "busiestHourAfter": 5500,
+      "busesHeld": 246,
+      "averageHoldMinutes": 37,
+      "longestHoldMinutes": 60,
+      "gateBefore": {
+        "peopleWaiting": 4250,
+        "waitMinutes": 46
+      },
+      "gateAfter": {
+        "peopleWaiting": 92,
+        "waitMinutes": 1
+      }
+    },
+    {
+      "limitPeoplePerHour": 6000,
+      "everyBusFits": true,
+      "busiestHourBefore": 7000,
+      "busiestHourAfter": 6000,
+      "busesHeld": 226,
+      "averageHoldMinutes": 34,
+      "longestHoldMinutes": 60,
+      "gateBefore": {
+        "peopleWaiting": 4000,
+        "waitMinutes": 40
+      },
+      "gateAfter": {
+        "peopleWaiting": 50,
+        "waitMinutes": 1
+      }
+    },
+    {
+      "limitPeoplePerHour": 6500,
+      "everyBusFits": true,
+      "busiestHourBefore": 7000,
+      "busiestHourAfter": 6500,
+      "busesHeld": 206,
+      "averageHoldMinutes": 31,
+      "longestHoldMinutes": 60,
+      "gateBefore": {
+        "peopleWaiting": 3750,
+        "waitMinutes": 35
+      },
+      "gateAfter": {
+        "peopleWaiting": 92,
+        "waitMinutes": 1
+      }
+    },
+    {
+      "limitPeoplePerHour": 7000,
+      "everyBusFits": true,
+      "busiestHourBefore": 7000,
+      "busiestHourAfter": 7000,
+      "busesHeld": 186,
+      "averageHoldMinutes": 30,
+      "longestHoldMinutes": 30,
+      "gateBefore": {
+        "peopleWaiting": 3500,
+        "waitMinutes": 30
+      },
+      "gateAfter": {
+        "peopleWaiting": 83,
+        "waitMinutes": 1
+      }
+    },
+    {
+      "limitPeoplePerHour": 7500,
+      "everyBusFits": true,
+      "busiestHourBefore": 7000,
+      "busiestHourAfter": 7000,
+      "busesHeld": 166,
+      "averageHoldMinutes": 30,
+      "longestHoldMinutes": 30,
+      "gateBefore": {
+        "peopleWaiting": 3250,
+        "waitMinutes": 26
+      },
+      "gateAfter": {
+        "peopleWaiting": 75,
+        "waitMinutes": 1
+      }
+    },
+    {
+      "limitPeoplePerHour": 8000,
+      "everyBusFits": true,
+      "busiestHourBefore": 7000,
+      "busiestHourAfter": 7000,
+      "busesHeld": 148,
+      "averageHoldMinutes": 30,
+      "longestHoldMinutes": 30,
+      "gateBefore": {
+        "peopleWaiting": 3000,
+        "waitMinutes": 23
+      },
+      "gateAfter": {
+        "peopleWaiting": 83,
+        "waitMinutes": 1
+      }
+    },
+    {
+      "limitPeoplePerHour": 8500,
+      "everyBusFits": true,
+      "busiestHourBefore": 7000,
+      "busiestHourAfter": 7000,
+      "busesHeld": 133,
+      "averageHoldMinutes": 30,
+      "longestHoldMinutes": 30,
+      "gateBefore": {
+        "peopleWaiting": 2750,
+        "waitMinutes": 19
+      },
+      "gateAfter": {
+        "peopleWaiting": 125,
+        "waitMinutes": 1
+      }
+    },
+    {
+      "limitPeoplePerHour": 9000,
+      "everyBusFits": true,
+      "busiestHourBefore": 7000,
+      "busiestHourAfter": 7000,
+      "busesHeld": 118,
+      "averageHoldMinutes": 30,
+      "longestHoldMinutes": 30,
+      "gateBefore": {
+        "peopleWaiting": 2500,
+        "waitMinutes": 17
+      },
+      "gateAfter": {
+        "peopleWaiting": 100,
+        "waitMinutes": 1
+      }
+    },
+    {
+      "limitPeoplePerHour": 9500,
+      "everyBusFits": true,
+      "busiestHourBefore": 7000,
+      "busiestHourAfter": 7000,
+      "busesHeld": 103,
+      "averageHoldMinutes": 30,
+      "longestHoldMinutes": 30,
+      "gateBefore": {
+        "peopleWaiting": 2258,
+        "waitMinutes": 14
+      },
+      "gateAfter": {
+        "peopleWaiting": 133,
+        "waitMinutes": 1
+      }
+    },
+    {
+      "limitPeoplePerHour": 10000,
+      "everyBusFits": true,
+      "busiestHourBefore": 7000,
+      "busiestHourAfter": 7000,
+      "busesHeld": 88,
+      "averageHoldMinutes": 30,
+      "longestHoldMinutes": 30,
+      "gateBefore": {
+        "peopleWaiting": 2017,
+        "waitMinutes": 12
+      },
+      "gateAfter": {
+        "peopleWaiting": 117,
+        "waitMinutes": 1
+      }
+    }
+  ]
+}

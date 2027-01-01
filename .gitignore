@@ -1,0 +1,11 @@
+node_modules/
+__pycache__/
+.pytest_cache/
+.env
+*.db
+.DS_Store
+.venv/
+test-results/
+
+# The demo video is uploaded to YouTube, not kept in the repository (GitHub refuses files over 100 MB, and warns over 50 MB).
+docs/DEVPOST/*.mp4

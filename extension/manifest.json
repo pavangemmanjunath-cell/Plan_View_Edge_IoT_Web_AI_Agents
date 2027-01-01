@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "EqualView agents",
+  "short_name": "EqualView",
+  "version": "1.0.0",
+  "description": "One click opens EqualView's AI agents: a quiet hour, a free pass and when to leave home. A simulation.",
+  "action": {
+    "default_title": "Ask EqualView's agents",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "commands": {
+    "_execute_action": { "suggested_key": { "default": "Alt+Shift+E" }, "description": "Open EqualView's agents" }
+  }
+}

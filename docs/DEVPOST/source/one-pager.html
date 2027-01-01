@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>EqualView one-pager</title>
+<style>
+@page{size:A4;margin:12mm}
+body{font:10.2pt/1.38 "Segoe UI",system-ui,sans-serif;color:#2b1214;margin:0}
+header{background:#8e1b30;color:#fff5e2;padding:10px 14px;border-radius:8px;display:flex;justify-content:space-between;align-items:flex-end}
+header h1{margin:0;font-size:24pt;line-height:1}header p{margin:4px 0 0;font-size:11pt;color:#f4b52e;font-weight:600}header small{font-size:8.5pt;opacity:.9;text-align:right}
+h2{font-size:11.5pt;margin:9px 0 3px;color:#8e1b30}p{margin:0 0 5px}ul{margin:0 0 5px;padding-left:16px}li{margin:1px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+table{border-collapse:collapse;width:100%;font-size:9.4pt;margin:3px 0 5px}td,th{border:1px solid #e6d3b1;padding:3px 6px;text-align:left}th{background:#fdf3e1}
+img{width:100%;border:1px solid #e6d3b1;border-radius:6px;margin-top:4px}
+.foot{font-size:8.3pt;color:#6a4a45;margin-top:6px;border-top:1px solid #e6d3b1;padding-top:4px}
+b{color:#12494a}
+</style></head><body>
+<header><div><h1>EqualView</h1><p>AI agents that keep visitors out of the crush</p></div><small>Open Agentic Web Challenge, Stage 1<br>Project: EqualView_Rail_Track_POD</small></header>
+
+<div class="cols"><div>
+<h2>The problem</h2>
+<p>At a festival, a monument or a stadium, the booking desk, the bus company and the gate each hold a different number. Nobody compares them until people are standing in the crowd. These organisations will not share one central system, but each has a website.</p>
+<h2>The idea</h2>
+<p>Each organisation publishes its <b>own agents on its own website</b>. The agents run in the visitor's browser, call the page's own functions for facts, and agree on <b>one safe hourly number</b>. They ask the visitor before they change anything, and before one site's agent contacts another site.</p>
+<h2>What it does</h2>
+<ul>
+<li><b>EqualView</b> (7 agents): virtual queue with free passes, crowd planner, pod optimiser (annealing), energy manager (sun and wind first, safe power cut), safety dispatcher, visitor helper and a coordinator.</li>
+<li><b>Arrival Bus Desk</b> (its own site and agent): reads the day's arrivals and spaces departures to what the gate can serve.</li>
+<li><b>Simulation desktop</b>: a story over the live 3D model, and a control desk. Every number comes from the agents' own functions.</li>
+</ul>
+<table><tr><th>In the simulation</th><th>Without</th><th>With EqualView</th></tr>
+<tr><td>1 lakh visitors, average wait</td><td>about 3 h</td><td>about 10 min</td></tr>
+<tr><td>Bus day, worst wait at the gate</td><td>75 min, 5,000 people</td><td>2 min, 133 people</td></tr>
+<tr><td>Electricity, 2 lakh visitors</td><td>3,143 kWh</td><td>2,362 kWh, 68% sun and wind</td></tr></table>
+</div><div>
+<h2>How it follows the open agentic web</h2>
+<ul>
+<li>HOCON networks published as data-only JSON, with <b>agent-manifest.json</b> and <b>links.json</b>, all public with CORS open (§2, §3.3).</li>
+<li>The challenge's browser runtime, unchanged. Changes are marked irreversible, and the visitor confirms them (§3.1).</li>
+<li>The partner is called by its network URL, after the visitor presses Allow (§3.2).</li>
+<li>Otari by default, or the visitor's own key, which goes only to the model router (§4).</li>
+<li>31 grounded functions, and refusals that change nothing. 9 read-only functions are shared with any site (§5, §6).</li>
+</ul>
+<h2>Checked</h2>
+<p>The challenge's conformance checker: <b>Stage 1 PASS</b> on both sites. 31 unit and seeded simulation tests. Playwright GUI, agent and integration tests with a scripted model.</p>
+<img src="../images/14-architecture-two-agentic-websites.png" alt="Architecture">
+</div></div>
+<img src="../images/02-simulation-desktop-story-over-live-3d.png" alt="The Simulation desktop" style="width:49%;margin-right:1%"><img src="../images/12-bus-desk-spaced-buses-no-crowd.png" alt="Bus desk, spaced" style="width:49%">
+<p class="foot">A working simulation with example numbers. It is not connected to any real place, bus company or booking system. Nothing here is certified, deployed or endorsed. Concept and design © 2026 Pavan Manjunath. Code under Apache 2.0. Built on the Open Agentic Web Challenge runtime.</p>
+</body></html>

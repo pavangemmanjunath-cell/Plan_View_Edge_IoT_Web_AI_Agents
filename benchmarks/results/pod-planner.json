@@ -1,0 +1,722 @@
+{
+  "note": "Synthetic problems from a simulation. Not measurements of any real place, bus company or crowd.",
+  "environment": {
+    "date": "2027-01-01",
+    "node": "v24.20.0",
+    "platform": "win32 x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1355U"
+  },
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "steps": {
+    "annealing": 400000,
+    "quantum": 600000
+  },
+  "results": [
+    {
+      "case": {
+        "people": 2000,
+        "levels": 1,
+        "arrival": "buses"
+      },
+      "trains": 54,
+      "choices": 378,
+      "firstComeFirstServed": {
+        "score": 82,
+        "averageWaitMinutes": 5,
+        "longestWaitMinutes": 10,
+        "trainsWaitingTenMinutesOrMore": 14,
+        "fullestLevelPercent": 97,
+        "fits": true,
+        "ms": 1
+      },
+      "simulatedAnnealing": {
+        "summary": {
+          "best": 77,
+          "median": 77,
+          "worst": 77,
+          "allFit": true,
+          "medianMs": 131
+        },
+        "runs": [
+          {
+            "seed": 1,
+            "score": 77,
+            "averageWaitMinutes": 4.7,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 11,
+            "fullestLevelPercent": 93,
+            "fits": true,
+            "ms": 178
+          },
+          {
+            "seed": 2,
+            "score": 77,
+            "averageWaitMinutes": 4.7,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 11,
+            "fullestLevelPercent": 93,
+            "fits": true,
+            "ms": 158
+          },
+          {
+            "seed": 3,
+            "score": 77,
+            "averageWaitMinutes": 4.7,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 11,
+            "fullestLevelPercent": 93,
+            "fits": true,
+            "ms": 131
+          },
+          {
+            "seed": 4,
+            "score": 77,
+            "averageWaitMinutes": 4.7,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 11,
+            "fullestLevelPercent": 93,
+            "fits": true,
+            "ms": 121
+          },
+          {
+            "seed": 5,
+            "score": 77,
+            "averageWaitMinutes": 4.7,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 11,
+            "fullestLevelPercent": 93,
+            "fits": true,
+            "ms": 118
+          }
+        ]
+      },
+      "simulatedQuantumAnnealing": {
+        "summary": {
+          "best": 77,
+          "median": 77,
+          "worst": 77,
+          "allFit": true,
+          "medianMs": 212
+        },
+        "runs": [
+          {
+            "seed": 1,
+            "score": 77,
+            "averageWaitMinutes": 4.7,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 11,
+            "fullestLevelPercent": 93,
+            "fits": true,
+            "ms": 300
+          },
+          {
+            "seed": 2,
+            "score": 77,
+            "averageWaitMinutes": 4.7,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 11,
+            "fullestLevelPercent": 93,
+            "fits": true,
+            "ms": 235
+          },
+          {
+            "seed": 3,
+            "score": 77,
+            "averageWaitMinutes": 4.7,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 11,
+            "fullestLevelPercent": 93,
+            "fits": true,
+            "ms": 156
+          },
+          {
+            "seed": 4,
+            "score": 77,
+            "averageWaitMinutes": 4.7,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 11,
+            "fullestLevelPercent": 93,
+            "fits": true,
+            "ms": 212
+          },
+          {
+            "seed": 5,
+            "score": 77,
+            "averageWaitMinutes": 4.7,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 11,
+            "fullestLevelPercent": 93,
+            "fits": true,
+            "ms": 204
+          }
+        ]
+      }
+    },
+    {
+      "case": {
+        "people": 4000,
+        "levels": 2,
+        "arrival": "buses"
+      },
+      "trains": 109,
+      "choices": 1372,
+      "firstComeFirstServed": {
+        "score": 217,
+        "averageWaitMinutes": 5.7,
+        "longestWaitMinutes": 15,
+        "trainsWaitingTenMinutesOrMore": 40,
+        "fullestLevelPercent": 98,
+        "fits": true,
+        "ms": 0
+      },
+      "simulatedAnnealing": {
+        "summary": {
+          "best": 196,
+          "median": 196,
+          "worst": 202,
+          "allFit": true,
+          "medianMs": 123
+        },
+        "runs": [
+          {
+            "seed": 1,
+            "score": 196,
+            "averageWaitMinutes": 5.4,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 35,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 122
+          },
+          {
+            "seed": 2,
+            "score": 197,
+            "averageWaitMinutes": 5.4,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 34,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 131
+          },
+          {
+            "seed": 3,
+            "score": 196,
+            "averageWaitMinutes": 5.4,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 35,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 134
+          },
+          {
+            "seed": 4,
+            "score": 202,
+            "averageWaitMinutes": 5.5,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 37,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 123
+          },
+          {
+            "seed": 5,
+            "score": 196,
+            "averageWaitMinutes": 5.4,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 35,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 93
+          }
+        ]
+      },
+      "simulatedQuantumAnnealing": {
+        "summary": {
+          "best": 196,
+          "median": 196,
+          "worst": 198,
+          "allFit": true,
+          "medianMs": 219
+        },
+        "runs": [
+          {
+            "seed": 1,
+            "score": 196,
+            "averageWaitMinutes": 5.4,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 35,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 224
+          },
+          {
+            "seed": 2,
+            "score": 196,
+            "averageWaitMinutes": 5.4,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 35,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 219
+          },
+          {
+            "seed": 3,
+            "score": 196,
+            "averageWaitMinutes": 5.4,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 35,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 241
+          },
+          {
+            "seed": 4,
+            "score": 198,
+            "averageWaitMinutes": 5.4,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 34,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 171
+          },
+          {
+            "seed": 5,
+            "score": 196,
+            "averageWaitMinutes": 5.4,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 35,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 135
+          }
+        ]
+      }
+    },
+    {
+      "case": {
+        "people": 4000,
+        "levels": 2,
+        "arrival": "steady"
+      },
+      "trains": 109,
+      "choices": 1356,
+      "firstComeFirstServed": {
+        "score": 18,
+        "averageWaitMinutes": 0.8,
+        "longestWaitMinutes": 5,
+        "trainsWaitingTenMinutesOrMore": 0,
+        "fullestLevelPercent": 98,
+        "fits": true,
+        "ms": 0
+      },
+      "simulatedAnnealing": {
+        "summary": {
+          "best": 5,
+          "median": 6,
+          "worst": 12,
+          "allFit": true,
+          "medianMs": 64
+        },
+        "runs": [
+          {
+            "seed": 1,
+            "score": 12,
+            "averageWaitMinutes": 0.5,
+            "longestWaitMinutes": 10,
+            "trainsWaitingTenMinutesOrMore": 1,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 68
+          },
+          {
+            "seed": 2,
+            "score": 6,
+            "averageWaitMinutes": 0.3,
+            "longestWaitMinutes": 5,
+            "trainsWaitingTenMinutesOrMore": 0,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 64
+          },
+          {
+            "seed": 3,
+            "score": 6,
+            "averageWaitMinutes": 0.3,
+            "longestWaitMinutes": 5,
+            "trainsWaitingTenMinutesOrMore": 0,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 71
+          },
+          {
+            "seed": 4,
+            "score": 8,
+            "averageWaitMinutes": 0.4,
+            "longestWaitMinutes": 5,
+            "trainsWaitingTenMinutesOrMore": 0,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 59
+          },
+          {
+            "seed": 5,
+            "score": 5,
+            "averageWaitMinutes": 0.2,
+            "longestWaitMinutes": 5,
+            "trainsWaitingTenMinutesOrMore": 0,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 63
+          }
+        ]
+      },
+      "simulatedQuantumAnnealing": {
+        "summary": {
+          "best": 6,
+          "median": 6,
+          "worst": 7,
+          "allFit": true,
+          "medianMs": 105
+        },
+        "runs": [
+          {
+            "seed": 1,
+            "score": 6,
+            "averageWaitMinutes": 0.3,
+            "longestWaitMinutes": 5,
+            "trainsWaitingTenMinutesOrMore": 0,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 114
+          },
+          {
+            "seed": 2,
+            "score": 6,
+            "averageWaitMinutes": 0.3,
+            "longestWaitMinutes": 5,
+            "trainsWaitingTenMinutesOrMore": 0,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 105
+          },
+          {
+            "seed": 3,
+            "score": 7,
+            "averageWaitMinutes": 0.3,
+            "longestWaitMinutes": 5,
+            "trainsWaitingTenMinutesOrMore": 0,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 113
+          },
+          {
+            "seed": 4,
+            "score": 6,
+            "averageWaitMinutes": 0.3,
+            "longestWaitMinutes": 5,
+            "trainsWaitingTenMinutesOrMore": 0,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 93
+          },
+          {
+            "seed": 5,
+            "score": 6,
+            "averageWaitMinutes": 0.3,
+            "longestWaitMinutes": 5,
+            "trainsWaitingTenMinutesOrMore": 0,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 96
+          }
+        ]
+      }
+    },
+    {
+      "case": {
+        "people": 6000,
+        "levels": 3,
+        "arrival": "buses"
+      },
+      "trains": 163,
+      "choices": 2961,
+      "firstComeFirstServed": {
+        "score": 414,
+        "averageWaitMinutes": 6.6,
+        "longestWaitMinutes": 20,
+        "trainsWaitingTenMinutesOrMore": 73,
+        "fullestLevelPercent": 98,
+        "fits": true,
+        "ms": 0
+      },
+      "simulatedAnnealing": {
+        "summary": {
+          "best": 279,
+          "median": 280,
+          "worst": 291,
+          "allFit": true,
+          "medianMs": 66
+        },
+        "runs": [
+          {
+            "seed": 1,
+            "score": 290,
+            "averageWaitMinutes": 5.3,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 50,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 68
+          },
+          {
+            "seed": 2,
+            "score": 291,
+            "averageWaitMinutes": 5.4,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 52,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 66
+          },
+          {
+            "seed": 3,
+            "score": 279,
+            "averageWaitMinutes": 5.2,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 47,
+            "fullestLevelPercent": 97,
+            "fits": true,
+            "ms": 68
+          },
+          {
+            "seed": 4,
+            "score": 280,
+            "averageWaitMinutes": 5.2,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 49,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 66
+          },
+          {
+            "seed": 5,
+            "score": 279,
+            "averageWaitMinutes": 5.2,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 47,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 66
+          }
+        ]
+      },
+      "simulatedQuantumAnnealing": {
+        "summary": {
+          "best": 290,
+          "median": 299,
+          "worst": 301,
+          "allFit": true,
+          "medianMs": 111
+        },
+        "runs": [
+          {
+            "seed": 1,
+            "score": 300,
+            "averageWaitMinutes": 5.5,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 58,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 112
+          },
+          {
+            "seed": 2,
+            "score": 299,
+            "averageWaitMinutes": 5.5,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 56,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 110
+          },
+          {
+            "seed": 3,
+            "score": 296,
+            "averageWaitMinutes": 5.5,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 57,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 111
+          },
+          {
+            "seed": 4,
+            "score": 290,
+            "averageWaitMinutes": 5.3,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 52,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 117
+          },
+          {
+            "seed": 5,
+            "score": 301,
+            "averageWaitMinutes": 5.6,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 58,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 109
+          }
+        ]
+      }
+    },
+    {
+      "case": {
+        "people": 8000,
+        "levels": 4,
+        "arrival": "buses"
+      },
+      "trains": 217,
+      "choices": 5173,
+      "firstComeFirstServed": {
+        "score": 559,
+        "averageWaitMinutes": 6.6,
+        "longestWaitMinutes": 15,
+        "trainsWaitingTenMinutesOrMore": 96,
+        "fullestLevelPercent": 98,
+        "fits": true,
+        "ms": 0
+      },
+      "simulatedAnnealing": {
+        "summary": {
+          "best": 393,
+          "median": 398,
+          "worst": 399,
+          "allFit": true,
+          "medianMs": 69
+        },
+        "runs": [
+          {
+            "seed": 1,
+            "score": 398,
+            "averageWaitMinutes": 5.4,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 70,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 69
+          },
+          {
+            "seed": 2,
+            "score": 398,
+            "averageWaitMinutes": 5.4,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 72,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 67
+          },
+          {
+            "seed": 3,
+            "score": 399,
+            "averageWaitMinutes": 5.4,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 74,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 80
+          },
+          {
+            "seed": 4,
+            "score": 394,
+            "averageWaitMinutes": 5.3,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 69,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 68
+          },
+          {
+            "seed": 5,
+            "score": 393,
+            "averageWaitMinutes": 5.3,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 67,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 70
+          }
+        ]
+      },
+      "simulatedQuantumAnnealing": {
+        "summary": {
+          "best": 438,
+          "median": 441,
+          "worst": 444,
+          "allFit": true,
+          "medianMs": 119
+        },
+        "runs": [
+          {
+            "seed": 1,
+            "score": 438,
+            "averageWaitMinutes": 5.8,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 85,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 114
+          },
+          {
+            "seed": 2,
+            "score": 444,
+            "averageWaitMinutes": 5.8,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 82,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 115
+          },
+          {
+            "seed": 3,
+            "score": 439,
+            "averageWaitMinutes": 5.7,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 81,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 121
+          },
+          {
+            "seed": 4,
+            "score": 443,
+            "averageWaitMinutes": 5.8,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 85,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 119
+          },
+          {
+            "seed": 5,
+            "score": 441,
+            "averageWaitMinutes": 5.8,
+            "longestWaitMinutes": 15,
+            "trainsWaitingTenMinutesOrMore": 86,
+            "fullestLevelPercent": 98,
+            "fits": true,
+            "ms": 124
+          }
+        ]
+      }
+    }
+  ]
+}

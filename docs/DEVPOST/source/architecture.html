@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>EqualView architecture</title>
+<style>
+html,body{margin:0;background:#fffaf0}svg{display:block;width:1800px;height:1200px;font-family:"Segoe UI",system-ui,sans-serif}
+.t{font-size:44px;font-weight:700;fill:#2b1214}.st{font-size:24px;fill:#6a4a45}
+.box{fill:#fff;stroke:#e6d3b1;stroke-width:3}.browser{fill:#fdf3e1;stroke:#8e1b30;stroke-width:4}.site{fill:#fff;stroke:#176f70;stroke-width:3}.bus{fill:#eef7f5;stroke:#176f70;stroke-width:4}.ai{fill:#f4f1fb;stroke:#5b4a9e;stroke-width:3}.srv{fill:#f3f3f3;stroke:#7d6a66;stroke-width:3;stroke-dasharray:10 8}
+.h{font-size:27px;font-weight:700;fill:#2b1214}.hb{font-size:27px;font-weight:700;fill:#12494a}.s{font-size:20px;fill:#2b1214}.m{font-size:18px;fill:#6a4a45}.code{font-family:Consolas,monospace;font-size:18px;fill:#12494a}
+.agent{fill:#8e1b30}.agent2{fill:#176f70}.at{font-size:18px;font-weight:600;fill:#fff}
+.a{stroke:#2b1214;stroke-width:3;fill:none;marker-end:url(#arr)}.ag{stroke:#e0a21b;stroke-width:5;fill:none;marker-end:url(#arrg)}.ad{stroke:#7d6a66;stroke-width:3;fill:none;stroke-dasharray:9 7;marker-end:url(#arr)}
+.lab{font-size:19px;font-weight:600;fill:#2b1214}.labg{font-size:19px;font-weight:700;fill:#8a5a00}
+</style></head><body>
+<svg viewBox="0 0 1800 1200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EqualView architecture">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#2b1214"/></marker>
+<marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#e0a21b"/></marker>
+</defs>
+<text x="60" y="78" class="t">EqualView architecture: two agentic websites, one safe number</text>
+<text x="60" y="118" class="st">Each organisation publishes its own agents on its own website. They run in the visitor's browser and ask each other only with the visitor's yes.</text>
+
+<!-- The visitor's browser -->
+<rect x="40" y="150" width="960" height="860" rx="22" class="browser"/>
+<text x="70" y="196" class="h">The visitor's browser</text>
+<text x="70" y="226" class="m">Nothing runs on an agent server. The challenge's browser runtime runs both agent networks.</text>
+
+<rect x="70" y="250" width="900" height="470" rx="16" class="box"/>
+<text x="95" y="290" class="h">EqualView page</text>
+<text x="95" y="320" class="s">Story and control desk · 3D view · queue · day planner · control room · bus desk tab</text>
+<rect x="95" y="345" width="250" height="58" rx="29" class="agent"/><text x="220" y="382" text-anchor="middle" class="at">site_coordinator</text>
+<text x="360" y="382" class="m">front agent, talks to the visitor in the chat</text>
+<g>
+<rect x="95" y="430" width="210" height="50" rx="25" class="agent"/><text x="200" y="462" text-anchor="middle" class="at">virtual_queue_agent</text>
+<rect x="320" y="430" width="170" height="50" rx="25" class="agent"/><text x="405" y="462" text-anchor="middle" class="at">crowd_planner</text>
+<rect x="505" y="430" width="170" height="50" rx="25" class="agent"/><text x="590" y="462" text-anchor="middle" class="at">pod_optimizer</text>
+<rect x="690" y="430" width="180" height="50" rx="25" class="agent"/><text x="780" y="462" text-anchor="middle" class="at">energy_manager</text>
+<rect x="95" y="495" width="200" height="50" rx="25" class="agent"/><text x="195" y="527" text-anchor="middle" class="at">safety_dispatcher</text>
+<rect x="310" y="495" width="170" height="50" rx="25" class="agent"/><text x="395" y="527" text-anchor="middle" class="at">visitor_helper</text>
+</g>
+<path d="M220,403 L220,428" class="a"/>
+<rect x="95" y="570" width="850" height="125" rx="12" fill="#fff8e8" stroke="#e6d3b1" stroke-width="2"/>
+<text x="115" y="604" class="s"><tspan font-weight="700">31 page functions</tspan> in site-actions.js. Business rules live in code (web/src), not in prompts:</text>
+<text x="115" y="634" class="s">agents state only facts a function returned. Every change is marked irreversible,</text>
+<text x="115" y="664" class="s">so the page shows a dialog with the details and the visitor confirms first.</text>
+<text x="115" y="690" class="m">Queue limits · passes · journey · day model · pod annealing · sun and wind · power cut · alarms</text>
+
+<rect x="70" y="750" width="900" height="230" rx="16" class="box"/>
+<text x="95" y="790" class="h">Partner bridge (hidden frame from the bus desk's own address)</text>
+<text x="95" y="824" class="s">EqualView's coordinator calls the Arrival Bus Desk network by its URL.</text>
+<text x="95" y="854" class="s">The chat first shows a consent card: <tspan font-weight="700">Allow</tspan> or <tspan font-weight="700">Decline</tspan>. Declined means it is never asked.</text>
+<rect x="95" y="880" width="220" height="50" rx="25" class="agent2"/><text x="205" y="912" text-anchor="middle" class="at">bus_desk_agent</text>
+<text x="330" y="905" class="s">get_arrivals · propose_spacing (reads only)</text>
+<text x="95" y="960" class="m">The bridge shares reads only. Writes stay on each site's own page.</text>
+
+<!-- Published websites -->
+<rect x="1110" y="150" width="650" height="330" rx="18" class="site"/>
+<text x="1135" y="195" class="hb">EqualView website (static, https)</text>
+<text x="1135" y="235" class="code">index.html  agent-manifest.json</text>
+<text x="1135" y="262" class="code">equalview_control.network.json</text>
+<text x="1135" y="289" class="code">links.json  runtime/  bridge/</text>
+<text x="1135" y="330" class="s">Manifest and network are public, with CORS open,</text>
+<text x="1135" y="358" class="s">built from HOCON with the challenge's scripts.</text>
+<text x="1135" y="398" class="s"><tspan font-weight="700">9 read-only functions</tspan> for any agentic website:</text>
+<text x="1135" y="426" class="m">find_visit_times · forecast_day · recommend_build ·</text>
+<text x="1135" y="450" class="m">gallery_capacity · plan_energy · plan_power_cut · …</text>
+
+<rect x="1110" y="510" width="650" height="290" rx="18" class="bus"/>
+<text x="1135" y="555" class="hb">Arrival Bus Desk website (own origin)</text>
+<text x="1135" y="593" class="code">agent-manifest.json</text>
+<text x="1135" y="620" class="code">arrival_bus_desk.network.json</text>
+<text x="1135" y="660" class="s">A separate organisation with its own agent and chat.</text>
+<text x="1135" y="688" class="s">Simulated day at the gate: 653 buses, 32,650 people.</text>
+<text x="1135" y="716" class="s">Spacing to 4,000 an hour: gate wait 75 min → 2 min.</text>
+<text x="1135" y="756" class="m">live.html is shown in EqualView's Arrival Bus Desk tab;</text>
+<text x="1135" y="780" class="m">only EqualView's address may frame it.</text>
+
+<rect x="1110" y="830" width="310" height="180" rx="18" class="ai"/>
+<text x="1130" y="872" class="h">AI model router</text>
+<text x="1130" y="908" class="s">Otari (default) or the</text>
+<text x="1130" y="934" class="s">visitor's own provider.</text>
+<text x="1130" y="970" class="m">The key goes only here.</text>
+<text x="1130" y="994" class="m">OpenAI-compatible, streamed.</text>
+
+<rect x="1450" y="830" width="310" height="180" rx="18" class="srv"/>
+<text x="1470" y="872" class="h">Optional server</text>
+<text x="1470" y="908" class="s">FastAPI: AI gateway if</text>
+<text x="1470" y="934" class="s">the site pays, same day</text>
+<text x="1470" y="960" class="s">model as the browser.</text>
+<text x="1470" y="994" class="m">Sites work when it is off.</text>
+
+<!-- Arrows -->
+<path d="M1000,330 L1106,330" class="a"/><text x="1053" y="300" class="lab" text-anchor="middle" font-size="16">loads its</text><text x="1053" y="318" class="lab" text-anchor="middle">files</text>
+<path d="M1000,860 C1050,850 1060,720 1106,700" class="ag"/><text x="1056" y="650" class="labg" text-anchor="middle">after</text><text x="1056" y="672" class="labg" text-anchor="middle">Allow</text>
+<path d="M1000,935 L1106,935" class="a"/><text x="1053" y="905" class="lab" text-anchor="middle">model</text><text x="1053" y="925" class="lab" text-anchor="middle">calls</text>
+<path d="M600,1010 C760,1075 1380,1075 1560,1014" class="ad"/><text x="1080" y="1092" class="lab" text-anchor="middle">optional: day plan and AI gateway, with fallback to the browser model</text>
+
+<text x="60" y="1150" class="m">A working simulation. Not connected to any real place, bus company or booking system. Nothing here is certified, deployed or endorsed.</text>
+<text x="60" y="1178" class="m">Concept and design © 2026 Pavan Manjunath. Code under Apache 2.0. Built on the Open Agentic Web Challenge runtime.</text>
+</svg></body></html>

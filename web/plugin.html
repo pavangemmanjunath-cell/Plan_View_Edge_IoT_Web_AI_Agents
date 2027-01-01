@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EqualView agents on any website</title><meta name="description" content="Add EqualView's AI agents to a travel agent's website with one line, or to your browser with one click. A simulation.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,"Segoe UI",sans-serif;color:#2b1214;background:#fffaf0}
+header{background:#8e1b30;color:#fff5e2;padding:28px max(5vw,16px)}header h1{margin:0;font-size:clamp(30px,4.5vw,46px);line-height:1.1}header p{margin:.5em 0 0;max-width:62ch;font-size:19px}header a{color:#f4b52e;font-weight:600}
+main{padding:12px max(5vw,16px) 120px;max-width:1100px}h2{font-size:26px;margin:1.6em 0 .4em}p{max-width:68ch;margin:0 0 .8em}
+pre{background:#2b1214;color:#fbeedb;padding:14px 16px;border-radius:10px;overflow-x:auto;font:15px/1.5 Consolas,monospace;margin:.4em 0}
+button{font:600 16px/1.2 inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid #8e1b30;background:#8e1b30;color:#fff;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:10px}.grid article{background:#fff;border:1px solid #e6d3b1;border-radius:12px;padding:16px 18px}.grid h3{margin:0 0 .3em;font-size:20px}
+ol li,ul li{margin:.25em 0}code{font-family:Consolas,monospace;font-size:.95em}
+@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><h1>EqualView agents on any website</h1><p>A travel agent, a tour operator or a hotel can give its visitors EqualView's agents with one line. Anyone can add them to the browser with one click. <a href="./">Back to EqualView</a></p></header>
+<main>
+<div class="grid">
+<article><h3>One click opens the agents</h3><p>A button opens EqualView's agents in a small window. The visitor asks in their own words, for example: "We are 4 people. Find the quietest hour next week."</p></article>
+<article><h3>Your page stays yours</h3><p>The agents run on EqualView's own address. They cannot read or change your page, and nothing from your page is sent to EqualView.</p></article>
+<article><h3>The visitor stays in charge</h3><p>The visitor connects their own AI model, and confirms every booking before it happens. EqualView asks before it contacts any other website.</p></article>
+</div>
+
+<h2>For travel agents and any website: one line</h2>
+<p>Paste this line into your page, just before <code>&lt;/body&gt;</code>. A button appears in the bottom-right corner, like the one on this page.</p>
+<pre><code id="snippet">&lt;script src="https://&lt;EqualView address&gt;/embed.js" defer&gt;&lt;/script&gt;</code></pre>
+<p><button type="button" id="copy">Copy the line</button> <span id="copied" role="status"></span></p>
+<p>Change the words with <code>data-label="Plan the festival visit"</code>, or move the button with <code>data-position="left"</code>. Your own script can also open the agents with <code>EqualView.open()</code>. If your site has a Content Security Policy, allow EqualView's address in <code>script-src</code>.</p>
+
+<h2>Or a plain link</h2>
+<p>An email, a booking confirmation or a QR code can link straight to the agents:</p>
+<pre><code id="link">https://&lt;EqualView address&gt;/?panel=1#assistant</code></pre>
+
+<h2>For anyone: the browser button</h2>
+<ol>
+<li>Get the <code>extension</code> folder of the EqualView source code.</li>
+<li>Open <code>chrome://extensions</code> (in Edge, <code>edge://extensions</code>) and turn on <b>Developer mode</b>.</li>
+<li>Choose <b>Load unpacked</b>, pick the <code>extension</code> folder, and pin <b>EqualView agents</b> to the toolbar.</li>
+</ol>
+<p>Click it, or press <b>Alt+Shift+E</b>, on any page. It asks for no permissions and cannot read the pages you visit.</p>
+
+<h2>What this is</h2>
+<p>EqualView is a working simulation with example numbers. It is not connected to any real place, bus company or booking system, and no payment is taken. Concept and design © 2026 Pavan Manjunath. Code under Apache 2.0.</p>
+</main>
+<script src="plugin.js" defer></script>
+<script src="embed.js" defer data-label="Try it: ask EqualView's agents"></script>
+</body></html>

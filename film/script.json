@@ -1,0 +1,93 @@
+[
+ [
+  "dawn",
+  [
+   "Dawn. Ravi has travelled all night with his family.",
+   "So have a hundred thousand other people."
+  ]
+ ],
+ [
+  "limit",
+  [
+   "It happens at festivals, monuments and stadiums.",
+   "A place sets a daily limit. On a big day, far more people come."
+  ]
+ ],
+ [
+  "why",
+  [
+   "There were tickets, and there was a limit. But the booking desk, the buses and the gate can each work with a different number."
+  ]
+ ],
+ [
+  "title",
+  [
+   "EqualView lets them plan together, with AI agents on the open web."
+  ]
+ ],
+ [
+  "framework",
+  [
+   "Each organisation keeps its own website, and publishes its own agents.",
+   "They run in your browser, on the AI model you choose. One site asks another only when you say yes."
+  ]
+ ],
+ [
+  "scan",
+  [
+   "What is a pod? A small electric cabin for one family, on a rail track.",
+   "You board at your time. The scan happens in your seat.",
+   "You ride up to the viewing level, get a fair look, and ride out. No standing in line.",
+   "Pod management sets every start, level and speed. Its agents plan, save energy, and watch safety."
+  ]
+ ],
+ [
+  "queue",
+  [
+   "At home, Ravi opens the virtual queue.",
+   "He gets a quiet hour, a pod time, and the time to leave."
+  ]
+ ],
+ [
+  "agents",
+  [
+   "Now watch the agents plan. The coordinator asks the pod optimiser.",
+   "It calls a function on the page, and brings back a real plan."
+  ]
+ ],
+ [
+  "plan",
+  [
+   "Red is too full. After quantum inspired annealing, every level has room."
+  ]
+ ],
+ [
+  "green",
+  [
+   "Pods need power all day.",
+   "Sun and wind give about seventy percent, so less comes from the grid.",
+   "The energy agent monitors every level, and rests the empty ones."
+  ]
+ ],
+ [
+  "lakh",
+  [
+   "Now, the test. One hundred thousand people, in our simulation.",
+   "Without booked times, the average wait is about three hours.",
+   "With them, about ten minutes."
+  ]
+ ],
+ [
+  "other",
+  [
+   "A museum. A monument. A stadium. A festival.",
+   "Any agentic website can call our nine open functions."
+  ]
+ ],
+ [
+  "end",
+  [
+   "EqualView. Many websites. One safe number."
+  ]
+ ]
+]

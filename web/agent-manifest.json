@@ -1,0 +1,114 @@
+{
+  "brand": "EqualView agents",
+  "networks": [
+    {
+      "name": "equalview_control",
+      "front_man": "site_coordinator",
+      "hocon": "./equalview_control.network.json",
+      "description": "Find a quiet hour in the virtual queue, handle people who come without a pass, forecast crowds, plan pod departures by annealing, save energy, and run safety at a simulated site that draws big crowds.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "We are 5 people from Chennai. Which hour is quietest this Saturday?",
+        "My pass is for tomorrow and we are 180 km away. When should we leave?",
+        "A family of 3 is at the base camp without a pass. What should staff do?",
+        "70000 people booked, 110000 came and the limit is 90000. What should we do with the rest?",
+        "Will the festival buses bring more than 4000 people an hour? Ask the bus desk to space them out.",
+        "How would a day with 2 lakh visitors go with 2 rail levels and 10 entrances?",
+        "How much electricity can we save on a day with 2 lakh visitors and 4 levels, and how much can sun and wind cover?",
+        "Our buses bring 4000 people in one hour. When should each pod leave, and on which level?",
+        "The power fails at 7 in the evening on a day with 2 lakh visitors and 4 levels. What happens?",
+        "Run a drill with a medical alarm and smoke, then plan the response.",
+        "Give me a VIP pass that skips the queue."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the bus desk in allowed_peers, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "equalview_control",
+    "front_man": "site_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#8e1b30"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "equalview_control",
+        "front_man": "site_coordinator",
+        "aliases": [
+          "equalview_control",
+          "site_coordinator"
+        ],
+        "url": "equalview_control"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "find_visit_times",
+      "look_up_pass",
+      "check_pass_at_gate",
+      "plan_journey",
+      "take_next_pod",
+      "book_visit_time",
+      "move_visit_time",
+      "cancel_visit",
+      "join_waiting_list",
+      "redistribute_surge",
+      "get_live_status",
+      "forecast_day",
+      "recommend_build",
+      "gallery_capacity",
+      "visit_information",
+      "find_pod",
+      "show_on_page",
+      "plan_alarm_response",
+      "set_crowd_level",
+      "set_free_view",
+      "set_level_control",
+      "raise_test_alarms",
+      "run_alarm_plan",
+      "plan_pod_boarding",
+      "plan_energy",
+      "rest_quiet_levels",
+      "plan_power_cut",
+      "test_power_cut",
+      "restore_grid_power",
+      "list_devices",
+      "switch_device"
+    ]
+  }
+}

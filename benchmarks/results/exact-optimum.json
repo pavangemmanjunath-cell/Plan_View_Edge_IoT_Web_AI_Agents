@@ -1,0 +1,61 @@
+{
+  "note": "Synthetic problems from a simulation. Not measurements of any real place, bus company or crowd.",
+  "solver": "SciPy milp (HiGHS)",
+  "results": [
+    {
+      "case": {
+        "people": 2000,
+        "levels": 1,
+        "arrival": "buses"
+      },
+      "status": "optimal",
+      "optimumScore": 77,
+      "variables": 378,
+      "seconds": 0.04
+    },
+    {
+      "case": {
+        "people": 4000,
+        "levels": 2,
+        "arrival": "buses"
+      },
+      "status": "optimal",
+      "optimumScore": 196,
+      "variables": 1372,
+      "seconds": 0.32
+    },
+    {
+      "case": {
+        "people": 4000,
+        "levels": 2,
+        "arrival": "steady"
+      },
+      "status": "optimal",
+      "optimumScore": 5,
+      "variables": 1356,
+      "seconds": 0.16
+    },
+    {
+      "case": {
+        "people": 6000,
+        "levels": 3,
+        "arrival": "buses"
+      },
+      "status": "optimal",
+      "optimumScore": 279,
+      "variables": 2961,
+      "seconds": 0.36
+    },
+    {
+      "case": {
+        "people": 8000,
+        "levels": 4,
+        "arrival": "buses"
+      },
+      "status": "optimal",
+      "optimumScore": 393,
+      "variables": 5173,
+      "seconds": 0.68
+    }
+  ]
+}

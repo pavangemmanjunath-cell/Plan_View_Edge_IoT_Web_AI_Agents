@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>EqualView in Neuro SAN terms</title>
+<style>
+html,body{margin:0;background:#fffaf0}svg{display:block;width:1800px;height:1200px;font-family:"Segoe UI",system-ui,sans-serif}
+.t{font-size:42px;font-weight:700;fill:#2b1214}.st{font-size:23px;fill:#6a4a45}
+.fm{fill:#fdf3e1;stroke:#8e1b30;stroke-width:4}.sp{fill:#fff;stroke:#176f70;stroke-width:4}.ext{fill:#eef7f5;stroke:#176f70;stroke-width:4;stroke-dasharray:14 9}
+.in{fill:#fff;stroke:#e6d3b1;stroke-width:3}.llm{fill:#f4f1fb;stroke:#5b4a9e;stroke-width:3}.sly{fill:#fff4f4;stroke:#8e1b30;stroke-width:3;stroke-dasharray:8 6}
+.lg{fill:#fff;stroke:#e6d3b1;stroke-width:3}
+.h{font-size:27px;font-weight:700;fill:#2b1214}.hw{font-size:25px;font-weight:700;fill:#fff}.hb{font-size:26px;font-weight:700;fill:#12494a}
+.k{font-size:21px;font-weight:700;fill:#2b1214}.s{font-size:19px;fill:#2b1214}.m{font-size:17px;fill:#6a4a45}.code{font-family:Consolas,monospace;font-size:19px;fill:#12494a}
+.pill{fill:#176f70}.pill2{fill:#8e1b30}.pt{font-family:Consolas,monospace;font-size:18px;font-weight:600;fill:#fff}.n{font-size:17px;fill:#e6f1ef}
+.a{stroke:#2b1214;stroke-width:3;fill:none;marker-end:url(#arr)}.ag{stroke:#e0a21b;stroke-width:5;fill:none;marker-end:url(#arrg)}
+.lab{font-size:18px;font-weight:600;fill:#2b1214}.labg{font-size:18px;font-weight:700;fill:#8a5a00}
+.tag{fill:#2b1214}.tagt{font-size:15px;font-weight:700;fill:#fff;letter-spacing:.5px}
+</style></head><body>
+<svg viewBox="0 0 1800 1200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EqualView drawn as a Neuro SAN agent network: a front man, six specialist agents and an external agent network">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#2b1214"/></marker>
+<marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#e0a21b"/></marker>
+</defs>
+<text x="50" y="60" class="t">EqualView as a Neuro SAN agent network</text>
+<text x="50" y="94" class="st">The same shape as Neuro SAN's high-level architecture: a front man, specialist agents, a toolbox and an external agent network.</text>
+<text x="50" y="123" class="st">Both networks are written in Neuro SAN HOCON and run by the challenge's browser runtime, in the visitor's own browser.</text>
+
+<!-- User -->
+<circle cx="135" cy="330" r="44" fill="#2b1214"/><circle cx="135" cy="318" r="17" fill="#fffaf0"/><path d="M104,352 q31,-30 62,0" fill="#fffaf0"/>
+<text x="135" y="410" class="k" text-anchor="middle">User</text>
+<text x="135" y="438" class="m" text-anchor="middle">a visitor or</text>
+<text x="135" y="460" class="m" text-anchor="middle">an organiser</text>
+<text x="135" y="510" class="m" text-anchor="middle">opens it from</text>
+<text x="135" y="534" class="s" text-anchor="middle">the EqualView page,</text>
+<text x="135" y="558" class="s" text-anchor="middle">a travel agent's</text>
+<text x="135" y="582" class="s" text-anchor="middle">site (embed.js)</text>
+<text x="135" y="606" class="s" text-anchor="middle">or the browser</text>
+<text x="135" y="630" class="s" text-anchor="middle">extension</text>
+<path d="M185,318 L262,318" class="a"/><path d="M262,352 L185,352" class="a"/>
+
+<!-- Front man -->
+<rect x="270" y="170" width="520" height="640" rx="22" class="fm"/>
+<rect x="270" y="170" width="520" height="58" rx="22" class="pill2"/><rect x="270" y="205" width="520" height="23" class="pill2"/>
+<text x="296" y="209" class="hw">Front man agent</text>
+<text x="764" y="209" class="pt" text-anchor="end">site_coordinator</text>
+<text x="296" y="262" class="s">The only agent that talks to the user. It has no function</text>
+<text x="296" y="286" class="s">parameters, exactly as a Neuro SAN front man.</text>
+
+<rect x="296" y="306" width="230" height="228" rx="14" class="llm"/>
+<text x="314" y="342" class="k">LLM</text>
+<text x="314" y="372" class="s">Otari router by</text>
+<text x="314" y="396" class="s">default, or the</text>
+<text x="314" y="420" class="s">user's own key</text>
+<text x="314" y="450" class="m">llm_config in HOCON:</text>
+<text x="314" y="474" class="code">qwen3.8-flash</text>
+<text x="314" y="504" class="m">unless the user picks one</text>
+
+<rect x="540" y="306" width="226" height="228" rx="14" class="in"/>
+<text x="558" y="342" class="k">Logs</text>
+<text x="558" y="372" class="s">Agents page: each</text>
+<text x="558" y="396" class="s">call, in order</text>
+<text x="558" y="426" class="s">Developer panel</text>
+<text x="558" y="450" class="s">of the runtime</text>
+<text x="558" y="480" class="m">No chat is kept</text>
+<text x="558" y="504" class="m">on any server</text>
+
+<rect x="296" y="550" width="230" height="236" rx="14" class="sly"/>
+<text x="314" y="586" class="k">Private data</text>
+<text x="314" y="610" class="m">(Neuro SAN: sly data)</text>
+<text x="314" y="640" class="s">Page state that</text>
+<text x="314" y="664" class="s">functions read; the</text>
+<text x="314" y="688" class="s">model sees results</text>
+<text x="314" y="718" class="s">Passes hold no name</text>
+<text x="314" y="748" class="s">The key goes only</text>
+<text x="314" y="772" class="s">to the router</text>
+
+<rect x="540" y="550" width="226" height="236" rx="14" class="in"/>
+<text x="558" y="586" class="k">Toolbox</text>
+<text x="558" y="610" class="m">its own page functions</text>
+<text x="558" y="642" class="code">get_live_status</text>
+<text x="558" y="668" class="code">gallery_capacity</text>
+<text x="558" y="694" class="code">show_on_page</text>
+<text x="558" y="728" class="m">plus six specialists</text>
+<text x="558" y="752" class="m">and one external</text>
+<text x="558" y="776" class="m">network, as tools</text>
+
+<!-- Front man to specialists -->
+<path d="M790,420 L842,420" class="a"/>
+<text x="794" y="404" class="lab">tools</text>
+
+<!-- Specialists -->
+<rect x="850" y="170" width="450" height="640" rx="22" class="sp"/>
+<text x="876" y="212" class="hb">Specialist agents</text>
+<text x="876" y="240" class="m">Each has its own instructions and page functions.</text>
+<g>
+<rect x="876" y="262" width="398" height="78" rx="12" class="pill"/><text x="896" y="296" class="pt">virtual_queue_agent</text><text x="896" y="324" class="n">quiet hours, passes, gate · 9 functions</text>
+<rect x="876" y="350" width="398" height="78" rx="12" class="pill"/><text x="896" y="384" class="pt">crowd_planner</text><text x="896" y="412" class="n">forecast, build, surge day · 7 functions</text>
+<rect x="876" y="438" width="398" height="78" rx="12" class="pill"/><text x="896" y="472" class="pt">pod_optimizer</text><text x="896" y="500" class="n">busy hour by annealing · 2 functions</text>
+<rect x="876" y="526" width="398" height="78" rx="12" class="pill"/><text x="896" y="560" class="pt">energy_manager</text><text x="896" y="588" class="n">sun, wind, power cut · 8 functions</text>
+<rect x="876" y="614" width="398" height="78" rx="12" class="pill"/><text x="896" y="648" class="pt">safety_dispatcher</text><text x="896" y="676" class="n">drills, lifts, teams · 6 functions</text>
+<rect x="876" y="702" width="398" height="78" rx="12" class="pill"/><text x="896" y="736" class="pt">visitor_helper</text><text x="896" y="764" class="n">visit, prices, access · 3 functions</text>
+</g>
+
+<!-- Front man to external network -->
+<path d="M530,170 L530,153 L1545,153 L1545,222" class="ag"/>
+<rect x="1060" y="139" width="300" height="28" rx="8" fill="#fffaf0"/>
+<text x="1210" y="160" class="labg" text-anchor="middle">by URL, after the user says Allow</text>
+
+<!-- External network -->
+<rect x="1340" y="230" width="420" height="580" rx="22" class="ext"/>
+<text x="1364" y="274" class="hb">External agent network</text>
+<text x="1364" y="304" class="s">Arrival Bus Desk: another website,</text>
+<text x="1364" y="328" class="s">published by another organisation</text>
+<rect x="1364" y="350" width="372" height="62" rx="12" class="pill2"/><text x="1384" y="378" class="pt">bus_desk_agent</text><text x="1384" y="402" class="n" style="fill:#fde9ec">its own front man</text>
+<text x="1364" y="446" class="k">Its toolbox</text>
+<text x="1364" y="476" class="code">get_arrivals</text>
+<text x="1364" y="502" class="code">propose_spacing</text>
+<text x="1364" y="528" class="code">apply_spacing</text><text x="1560" y="528" class="m">asks first</text>
+<text x="1364" y="554" class="code">reset_timetable</text>
+<text x="1364" y="596" class="s">Other sites get reads and</text>
+<text x="1364" y="620" class="s">proposals only. The bus desk</text>
+<text x="1364" y="644" class="s">changes its own timetable on</text>
+<text x="1364" y="668" class="s">its own page, with its own yes.</text>
+<text x="1364" y="710" class="m">EqualView first reads its gallery's</text>
+<text x="1364" y="734" class="m">hourly limit, then asks the bus desk</text>
+<text x="1364" y="758" class="m">to space the buses to it.</text>
+
+<!-- Legend, as in the Neuro SAN picture -->
+<rect x="40" y="850" width="420" height="320" rx="18" class="lg"/>
+<rect x="40" y="850" width="420" height="44" rx="18" class="tag"/><rect x="40" y="874" width="420" height="20" class="tag"/>
+<text x="62" y="880" class="tagt">TOOLBOX</text>
+<text x="62" y="930" class="s">35 page functions, 31 on EqualView</text>
+<text x="62" y="954" class="s">and 4 on the bus desk, registered in</text>
+<text x="62" y="978" class="code">site-actions.js</text>
+<text x="62" y="1014" class="s">A change is "irreversible": the user</text>
+<text x="62" y="1038" class="s">confirms it in a review dialog.</text>
+<text x="62" y="1074" class="s">A refusal returns</text>
+<text x="62" y="1098" class="code">{ ok: false, reason }</text>
+<text x="62" y="1134" class="s">and changes nothing.</text>
+
+<rect x="480" y="850" width="420" height="320" rx="18" class="lg"/>
+<rect x="480" y="850" width="420" height="44" rx="18" class="tag"/><rect x="480" y="874" width="420" height="20" class="tag"/>
+<text x="502" y="880" class="tagt">INTER-AGENT COMMUNICATION</text>
+<text x="502" y="930" class="s">Inside a network: the front man calls</text>
+<text x="502" y="954" class="s">specialists as tools, as in Neuro SAN.</text>
+<text x="502" y="990" class="s">Between websites: peer by URL through</text>
+<text x="502" y="1014" class="s">the runtime's partner bridge, only after</text>
+<text x="502" y="1038" class="s">the user allows it.</text>
+<text x="502" y="1074" class="s">AAOSA: used in the Neuro SAN server</text>
+<text x="502" y="1098" class="s">version (contrib/neuro-san-studio). The</text>
+<text x="502" y="1122" class="s">browser runtime does not run it, so the</text>
+<text x="502" y="1146" class="s">site's instructions route instead.</text>
+
+<rect x="920" y="850" width="420" height="320" rx="18" class="lg"/>
+<rect x="920" y="850" width="420" height="44" rx="18" class="tag"/><rect x="920" y="874" width="420" height="20" class="tag"/>
+<text x="942" y="880" class="tagt">SLY DATA</text>
+<text x="942" y="930" class="s">In Neuro SAN: private data that code</text>
+<text x="942" y="954" class="s">and tools see and the LLM does not.</text>
+<text x="942" y="990" class="s">The browser runtime has no sly data. The</text>
+<text x="942" y="1014" class="s">page keeps its state, and functions hand</text>
+<text x="942" y="1038" class="s">the model only results.</text>
+<text x="942" y="1074" class="s">In the Neuro SAN server version, the</text>
+<text x="942" y="1098" class="s">pass code travels in sly data, so the</text>
+<text x="942" y="1122" class="s">LLM never sees it and cannot invent one.</text>
+
+<rect x="1360" y="850" width="400" height="320" rx="18" class="lg"/>
+<rect x="1360" y="850" width="400" height="44" rx="18" class="tag"/><rect x="1360" y="874" width="400" height="20" class="tag"/>
+<text x="1382" y="880" class="tagt">THE SAME AGENTS CAN ALSO RUN AS</text>
+<text x="1382" y="930" class="s">A Neuro SAN server network with</text>
+<text x="1382" y="954" class="s">Python coded tools</text>
+<text x="1382" y="990" class="s">An MCP description of the same</text>
+<text x="1382" y="1014" class="s">tools, in agent-mcp.json</text>
+<text x="1382" y="1050" class="s">A button on any website, through</text>
+<text x="1382" y="1074" class="s">embed.js, or a browser extension</text>
+<text x="1382" y="1110" class="s">An optional FastAPI server that</text>
+<text x="1382" y="1134" class="s">gives the same numbers</text>
+</svg>
+</body></html>

@@ -1,0 +1,22 @@
+# Tests the websites and the server after every push and pull request. It deploys nothing and needs no secrets.
+# The browser tests (npm run test:e2e) and the benchmarks run on the developer's computer: see docs/reproducibility.md.
+name: CI
+on: { push: {}, pull_request: {}, workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Build check, unit, simulation and documented-number tests
+        run: npm test
+      - name: Quick-start example
+        run: npm run example
+      - name: Server tests
+        run: |
+          pip install -r server/requirements-dev.txt
+          cd server && python -m pytest -q

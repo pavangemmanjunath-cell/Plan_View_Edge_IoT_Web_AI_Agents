@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "arrival_bus_desk",
+      "front_man": "bus_desk_agent",
+      "aliases": [
+        "arrival_bus_desk",
+        "bus_desk_agent"
+      ],
+      "url": "arrival_bus_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
