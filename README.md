@@ -35,7 +35,7 @@ A simulation in which two independent organisations, a visitor site and a bus co
 
 ## Contents
 
-[Overview](#overview) · [Edge IoT, energy and pods](#edge-iot-solar-and-wind-energy-and-pod-monitoring) · [Journey alerts](#journey-alerts-on-the-phone-scan-to-exit-pod-pod-faults-co2-saved) · [How the web agents work](#how-the-web-agents-work) · [Frameworks](#frameworks-and-technologies) · [Research problem](#research-problem) · [Key contributions](#key-contributions) · [How this work differs](#how-this-work-differs) · [Architecture](#system-architecture) · [Methodology](#methodology) · [Repository structure](#repository-structure) · [Installation](#installation) · [Quick start](#quick-start) · [Usage](#usage) · [Your own AI key](#use-your-own-ai-key-from-any-provider) · [Adopting EqualView](ADOPTING.md) · [Other agent networks](#calling-other-agent-networks) · [Dataset](#dataset) · [Reproducing](#reproducing-the-research) · [Benchmarks](#benchmarks) · [Tests](#tests) · [Real-model testing](#real-model-testing) · [Demo](#demo) · [Limitations](#known-limitations) · [Citation](#software-citation) · [Contributing](#contributing) · [Disclaimer](#copyright-and-disclaimer) · [License](#license)
+[Overview](#overview) · [Edge IoT, energy and pods](#edge-iot-solar-and-wind-energy-and-pod-monitoring) · [Energy KPIs](#energy-kpis) · [Journey alerts](#journey-alerts-on-the-phone-scan-to-exit-pod-pod-faults-co2-saved) · [How the web agents work](#how-the-web-agents-work) · [Frameworks](#frameworks-and-technologies) · [Research problem](#research-problem) · [Key contributions](#key-contributions) · [How this work differs](#how-this-work-differs) · [Architecture](#system-architecture) · [Methodology](#methodology) · [Repository structure](#repository-structure) · [Installation](#installation) · [Quick start](#quick-start) · [Usage](#usage) · [Your own AI key](#use-your-own-ai-key-from-any-provider) · [Adopting EqualView](ADOPTING.md) · [Other agent networks](#calling-other-agent-networks) · [Dataset](#dataset) · [Reproducing](#reproducing-the-research) · [Benchmarks](#benchmarks) · [Tests](#tests) · [Real-model testing](#real-model-testing) · [Demo](#demo) · [Limitations](#known-limitations) · [Citation](#software-citation) · [Contributing](#contributing) · [Disclaimer](#copyright-and-disclaimer) · [License](#license)
 
 ## Overview
 
@@ -75,6 +75,32 @@ The project's main focus is how small **edge computers**, **solar and wind power
 | `virtual_queue_agent` | `find_visit_times`, `look_up_pass`, `check_pass_at_gate`, `plan_journey`, `take_next_pod`, `book_visit_time`, `move_visit_time`, `cancel_visit`, `join_waiting_list` | Yes |
 | `visitor_helper` | `visit_information`, `find_pod`, `show_on_page` | Yes |
 | `journey_notifier` | `look_up_pass`, `track_journey`, `send_journey_updates` | Yes, on the live site |
+
+### Energy KPIs
+
+The energy agent reports these figures from `planEnergy` and `planPowerCut` in [`web/src/energy.js`](web/src/energy.js). They are estimates from simple physics with assumed values, and [`tests/documented-numbers.test.mjs`](tests/documented-numbers.test.mjs) checks that the code still gives them.
+
+| KPI | 1 lakh visitors, 2 levels | 2 lakh visitors, 4 levels |
+| --- | --- | --- |
+| Electricity a day, every level running all day | 1,263 kWh | 3,143 kWh |
+| Electricity a day, planned by the energy agent | 1,035 kWh | 2,362 kWh |
+| **Electricity saved** by resting quiet levels and recovering brake energy | **18%** | **25%** |
+| Electricity for each visitor | 10 Wh | 12 Wh |
+| Solar panels / wind turbines sized for the day | 201 kW / 52 kW | 459 kW / 118 kW |
+| **Share of the day's power from the site's own sun and wind** | **70%** | **68%** |
+| Bought from the grid / spare power sent to the grid | 312 kWh / 221 kWh | 749 kWh / 543 kWh |
+| CO2 a day: every level on grid power → plan on grid power → plan on sun and wind | 884 → 725 → 218 kg | 2,200 → 1,654 → 525 kg |
+| **CO2 avoided a day** | **666 kg** | **1,676 kg** |
+| Power cut at 19:00: power for safe mode | 29 kW = wind 13 + generator 16 | 69 kW = wind 30 + generator 39 |
+| **Time to bring every pod to the way out** in a power cut | **12 min** | **12 min** |
+
+Other energy KPIs:
+
+- **Brake energy recovered:** 55% of the energy a pod gives up when it brakes.
+- **CO2 saved by one journey:** about 148 g for a family of four, against an assumed diesel shuttle at 80 g per person-km (shown on the phone in My journey).
+- **Safety devices always on:** pod brakes, edge computers, quick-exit lifts, emergency lights and cabin cameras have no off switch, for people or for agents. The KPI here is zero: no plan may switch them off.
+
+Assumptions: 450 kg pods, 65 kg per person, a 320 m loop, 12 kW for lights and air on each level, 4.5 hours of full sun, wind turbines at 25% of full power on average, and 0.7 kg of CO2 for each kWh from the grid. The CO2 counts running the site, not making the panels and turbines, and spare power sent to the grid is not counted as a saving.
 
 ### Journey alerts on the phone: scan to exit pod, pod faults, CO2 saved
 
@@ -461,7 +487,7 @@ cd server && python -m pytest    # server: API, gateway limits, guard, ledger, P
 
 | Suite | Scope | Result on 1 January 2027 |
 | --- | --- | --- |
-| `npm test` | Published JSON matches the HOCON; queue limits, passes, gate, journey, alarm planner, bus spacing, energy, pod annealing, security policy; thousands of seeded random actions; documented numbers; the new-function helper | 49 / 49 pass |
+| `npm test` | Published JSON matches the HOCON; queue limits, passes, gate, journey, alarm planner, bus spacing, energy, pod annealing, security policy; thousands of seeded random actions; documented numbers, including the energy KPIs; the new-function helper | 50 / 50 pass |
 | `npm run test:e2e` | Both pages, the 3D view, every tab, a pass booked, checked and cancelled, no blocked script, the phone layout, the bus desk's day, the embed button, and the agents with a scripted model, including three specialists answering one request, the cross-site call, the journey alerts with a pod fault drill, and the Connect your AI model page | 29 / 29 pass |
 | Server | API, gateway limits, guard, ledger, engines agree | 33 pass |
 | Challenge checker | `node conformance/check_site.mjs <site> --local-site --scripted-only`, from the challenge's repository | Stage 1 PASS on both sites |

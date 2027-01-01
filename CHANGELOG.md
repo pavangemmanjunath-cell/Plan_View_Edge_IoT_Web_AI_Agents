@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- An Energy KPIs table in the README: electricity with and without the energy plan, the share from sun and wind, the CO2 avoided, and the power-cut figures for 1 lakh and 2 lakh visitors, with a test that checks every figure against the code.
 - The Zenodo DOI [10.5281/zenodo.25862473](https://doi.org/10.5281/zenodo.25862473) in the README, `CITATION.cff` and the release notes, with a BibTeX entry.
 - A link to the walkthrough video on YouTube.
 - `journey_notifier`, a new agent with `track_journey` and `send_journey_updates`: it follows a family from the security scan to the exit pod and sends the journey start and end, any pod fault (with a spare pod), the whole visit time and the CO2 the electric pod saved to a sample phone. A new **My journey** tab shows the stages, the visit start and end times and the phone. A simulation: no real phone or message.

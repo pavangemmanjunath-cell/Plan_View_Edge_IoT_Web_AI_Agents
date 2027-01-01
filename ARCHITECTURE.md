@@ -339,7 +339,7 @@ The browser tests use **Playwright**. They open both websites in a real Chromium
 
 ```shell
 npm run test:e2e    # Playwright: 29 tests
-npm test            # unit, seeded simulation, documented-number and key-page and new-function tests: 49 tests
+npm test            # unit, seeded simulation, documented-number and key-page and new-function tests: 50 tests
 ```
 
 Screenshots from the Playwright run are in [assets/screenshots/](assets/screenshots/).

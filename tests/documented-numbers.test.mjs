@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { redistribute } from '../web/src/queue.js';
 import { planPods } from '../web/src/anneal.js';
-import { planEnergy } from '../web/src/energy.js';
+import { planEnergy, planPowerCut, ENERGY } from '../web/src/energy.js';
 import { Desk, GROUPS, gateDay } from '../bus-desk/js/timetable.js';
 
 const json = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
@@ -32,6 +32,20 @@ test('documented: the pod plan of the sample hour', () => {
 test('documented: energy for 200,000 visitors on 4 levels', () => {
   const e = planEnergy({ visitors: 200000, levels: 4 });
   assert.deepEqual([e.kwhAllLevelsAllDay, e.kwhManaged, e.savedPercent, e.coveredBySunAndWind], [3143, 2362, 25, '68%']);
+});
+
+test('documented: the energy KPI table in README.md', () => {
+  const kpi = visitors => {
+    const e = planEnergy({ visitors, levels: visitors / 50000 });
+    const c = planPowerCut({ visitors, levels: visitors / 50000, hour: 19 });
+    const co2 = e.co2KgPerDay;
+    return [e.kwhAllLevelsAllDay, e.kwhManaged, e.savedPercent, e.wattHoursPerVisitor, e.solarKw, e.windKw, e.coveredBySunAndWind,
+      e.fromGridKwh, e.spareToGridKwh, co2.allLevelsOnGridPower, co2.planOnGridPower, co2.planOnSunAndWind, co2.saved,
+      c.safeModeKw, c.windKw, c.standbyGeneratorKwNeeded, c.minutesToBringEveryPodOut];
+  };
+  assert.deepEqual(kpi(100000), [1263, 1035, 18, 10, 201, 52, '70%', 312, 221, 884, 725, 218, 666, 29, 13, 16, 12]);
+  assert.deepEqual(kpi(200000), [3143, 2362, 25, 12, 459, 118, '68%', 749, 543, 2200, 1654, 525, 1676, 69, 30, 39, 12]);
+  assert.equal(ENERGY.recover, 0.55);
 });
 
 test('the committed bus-spacing benchmark results match the code', () => {
