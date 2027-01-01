@@ -38,8 +38,17 @@ All of this ran on 1 January 2027 against `neuro-san==0.7.32`, the version upstr
 | neuro-san `ManifestNetworkValidator` and `LintNetworkValidator` | no errors, no warnings |
 | `BusSpacer` against the JavaScript bus desk in EqualView | the same numbers: busiest hour 7,000 → 4,000, gate queue 5,000 people (75 min) → 133 people (2 min) |
 
-Not yet checked: a live conversation with a model. That needs a model key in your own `.env`. Run it yourself before
-you open the pull request (step 5 below).
+| A live conversation in neuro-san-studio, with a real model (Claude Haiku 5.5 through `langchain-anthropic`, the tester's own key in an environment variable) | One four-part question reached all three specialists. `SurgeArithmetic`, `FindVisitTimes` and `BusSpacer` ran; `DepartureAnnealer` asked for the arrival pattern first. Bus spacing: busiest hour 7,000 → 3,900, gate queue 5,001 people (75 min) → 83 people (1 min), 365 buses held |
+
+On Windows, set `AGENT_TOOL_PATH=coded_tools` (without the trailing slash the Makefile uses on Linux and macOS), or
+neuro-san cannot find the coded tools. To try it from the command line instead of nsflow:
+
+```bash
+export AGENT_MANIFEST_FILE=registries/manifest.hocon AGENT_TOOL_PATH=coded_tools PYTHONPATH=.
+python -m neuro_san.client.agent_cli --connection direct --agent industry/crowd_visit_planner
+```
+
+Run it again with your own key before you open the pull request (step 5 below).
 
 ## How to contribute it
 

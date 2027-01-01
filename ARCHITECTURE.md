@@ -13,7 +13,7 @@ This page explains how EqualView's AI agents run inside web browsers, which fram
 5. [One request, step by step](#5-one-request-step-by-step)
 6. [Two websites, two organisations: the cross-site call](#6-two-websites-two-organisations-the-cross-site-call)
 7. [Reaching other websites: bridge, embed script and extension](#7-reaching-other-websites-bridge-embed-script-and-extension)
-8. [Safety and privacy by design](#8-safety-and-privacy-by-design)
+8. [Safety and privacy by design](#8-safety-and-privacy-by-design), and [where the AI key is kept](ADOPTING.md#3-where-the-ai-key-is-kept)
 9. [How it is tested, including many agents together](#9-how-it-is-tested-including-many-agents-together)
 10. [Glossary of technical terms](#10-glossary-of-technical-terms)
 
@@ -23,7 +23,7 @@ EqualView is **two separate agentic websites**, as if run by two organisations:
 
 | Website | Folder | Local address | Agents | Functions the agents may call |
 | --- | --- | --- | --- | --- |
-| EqualView, the visitor site | `web/` | http://127.0.0.1:8080 | 7 | 31 |
+| EqualView, the visitor site | `web/` | http://127.0.0.1:8080 | 8 | 33 |
 | Arrival Bus Desk, the bus company | `bus-desk/` | http://localhost:8081 | 1 | 4 |
 
 An **agentic website** publishes its AI agents as open data, next to its pages. A visitor's browser downloads that description and runs the agents itself. The agents answer in a chat panel and act by calling the page's own functions, which are the same ones the buttons use.
@@ -48,7 +48,11 @@ flowchart TB
   RT <-.->|"optional: the site pays"| GW["EqualView server<br/>FastAPI AI gateway"]
   GW <-.-> LLM
   RT <-->|"after the visitor allows it"| BUS["Arrival Bus Desk website<br/>its own agent network and read-only bridge"]
+  RT <-->|"after the visitor allows it"| LB["Lingo Bridge<br/>another team's agent network"]
+  KEY["Visitor's AI key<br/>connect.html: this tab only,<br/>or an encrypted vault"] --> RT
 ```
+
+Where the key is kept, and how to adopt this design for another place, are explained in [ADOPTING.md](ADOPTING.md).
 
 The key idea: **the AI model decides which function to call, but the function decides the answer.** Every number an agent states comes from code in `web/src/` or `bus-desk/js/`, so the model cannot invent a free place or break the hourly limit.
 
@@ -57,7 +61,7 @@ The key idea: **the AI model decides which function to call, but the function de
 | Layer | Framework or technology | Version | What it does here |
 | --- | --- | --- | --- |
 | Agentic web standard | [Open Agentic Web Challenge specification](https://github.com/cognizant-ai-labs/agentic-web) (Minimum Viable Specification for a Worldwide Agentic Web) | as published for the challenge | The rules for publishing agents as open data, running them in the browser, and letting sites call each other |
-| Agent network language | **Neuro SAN HOCON** (Cognizant's neuro-san agent-network format) | neuro-san format | `web/equalview_control.hocon` and `bus-desk/arrival_bus_desk.hocon` describe each agent: name, instructions, and which agents and tools it may call |
+| Agent network language | **Neuro SAN HOCON**, the agent-network format of [cognizant-ai-lab/neuro-san](https://github.com/cognizant-ai-lab/neuro-san) | neuro-san format | `web/equalview_control.hocon` and `bus-desk/arrival_bus_desk.hocon` describe each agent: name, instructions, and which agents and tools it may call |
 | Browser agent runtime | **neuro-san-web / nsdeploy browser runtime** | nsdeploy commit `53a787c`, with the edits listed in `web/runtime/README.md` | Runs the agent network in the browser: the agent loop, tool calls, streaming, consent cards, partner networks |
 | Model interface inside the runtime | **LangChain.js** (`@langchain/openai`, `@langchain/core`) | bundled in `runtime/generated/agent-runner.bundle.js` | Binds the tools to the chat model and holds the message types. The multi-agent orchestration is the runtime's own |
 | Build and publishing tools | nsdeploy / agentify scripts (`tools/agentify/`) | from the challenge | `build_network.mjs` turns HOCON into JSON; `serve_site.mjs` serves a site locally; `check_partner.mjs` checks a partner link |
@@ -66,9 +70,27 @@ The key idea: **the AI model decides which function to call, but the function de
 | Bus desk user interface | Plain JavaScript (ES modules) | — | The bus desk's page and its simulated day |
 | AI models | Any **OpenAI-compatible chat-completions** provider: Otari (US or EU), OpenRouter, or the visitor's own key and URL | default `alibaba/qwen3.8-flash` on Otari | Chooses functions and writes the answers |
 | Optional server | **FastAPI** on **Uvicorn**, with **Pydantic** and **HTTPX**; **SQLite** for the ledger | FastAPI 0.170.7, Uvicorn 0.58.0, Pydantic 2.14.4 (tested) | AI gateway, the same planning model as the browser, staff functions |
+| Python agent server (contribution only) | **neuro-san** with **neuro-san-studio** ([cognizant-ai-lab/neuro-san-studio](https://github.com/cognizant-ai-lab/neuro-san-studio)) | neuro-san 0.7.32 (tested) | Runs `contrib/neuro-san-studio/`, the proposed Crowd Visit Planner. **Not used by the live websites**, which run in the browser on the agentic-web runtime |
 | Tests | **Node.js test runner**, **Playwright**, **pytest** | Node 22+, Playwright 1.66 | Unit, simulation, browser and server tests |
 | Benchmarks | Node.js; **SciPy** `milp` (**HiGHS** solver) | SciPy 1.18.1 (tested) | Compares the pod planners with the exact optimum |
 | Hosting | Static hosting (Render static sites or Vercel) for the websites; Render web service for the server | `render.yaml`, `vercel.json` | The websites are plain files; the server is optional |
+
+### 2.1 Which Cognizant project runs where
+
+| Project | GitHub | Used by EqualView for |
+| --- | --- | --- |
+| agentic-web | [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web) | The specification, the browser runtime, the build scripts and the checker. **The live websites run on it** |
+| neuro-san | [cognizant-ai-lab/neuro-san](https://github.com/cognizant-ai-lab/neuro-san) | The HOCON format of the agent networks; the Python engine only for the contribution |
+| neuro-san-studio | [cognizant-ai-lab/neuro-san-studio](https://github.com/cognizant-ai-lab/neuro-san-studio) | Only `contrib/neuro-san-studio/`, a proposed example network, run and tested in neuro-san-studio with a real model on 1 January 2027 |
+
+```mermaid
+flowchart TB
+  AW["agentic-web (cognizant-ai-labs)<br/>spec, browser runtime, checker"] --> LIVE["Live websites<br/>EqualView and Arrival Bus Desk"]
+  NS["neuro-san (cognizant-ai-lab)<br/>HOCON format, Python engine"] -->|"HOCON format"| LIVE
+  NS --> NSS["neuro-san-studio (cognizant-ai-lab)<br/>example networks, coded tools"]
+  LIVE -.->|"same rules in Python"| CV["contrib/neuro-san-studio/<br/>Crowd Visit Planner, proposed"]
+  CV -->|"copied into a fork"| NSS
+```
 
 ## 3. How a web browser agent is built on the framework
 
@@ -79,7 +101,7 @@ flowchart LR
   H["1. HOCON agent network<br/>web/equalview_control.hocon"] -->|npm run build| J["2. Published JSON<br/>equalview_control.network.json<br/>agent-manifest.json, agent-mcp.json<br/>.well-known/nsdeploy*.json, links.json"]
   J -->|"the page loads it"| R["3. Runtime in the browser<br/>web/runtime/"]
   A["Site actions<br/>web/site-actions.js<br/>name, description, JSON Schema, effect"] --> R
-  R --> C["4. Agents in the chat<br/>coordinator + 6 specialists"]
+  R --> C["4. Agents in the chat<br/>coordinator + 7 specialists"]
   C -->|"website_&lt;name&gt; tools"| A
 ```
 
@@ -317,7 +339,7 @@ The browser tests use **Playwright**. They open both websites in a real Chromium
 
 ```shell
 npm run test:e2e    # Playwright: 29 tests
-npm test            # unit, seeded simulation, documented-number and key-page tests: 47 tests
+npm test            # unit, seeded simulation, documented-number and key-page and new-function tests: 49 tests
 ```
 
 Screenshots from the Playwright run are in [assets/screenshots/](assets/screenshots/).

@@ -16,6 +16,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The sites are hosted on Vercel, with live links in the README.
 - A README section on edge IoT, solar and wind energy and pod monitoring, and real-model test results.
 
+- `ADOPTING.md`: the Open Agentic Web framework, which Cognizant project runs where (agentic-web, neuro-san, neuro-san-studio), where a visitor's AI key is kept, and five ways to adopt EqualView, with code.
+- `npm run new-function`: adds a new agent function to `site-actions.js`, the manifest, the agent's tools and, for a change, the dialog, then tests check it.
+- The proposed neuro-san-studio example was run in neuro-san-studio with a real model.
+
 ### Fixed
 
 - A browser test that checked a tab before it had rendered.

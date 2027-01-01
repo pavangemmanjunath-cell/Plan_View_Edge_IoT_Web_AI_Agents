@@ -35,7 +35,7 @@ A simulation in which two independent organisations, a visitor site and a bus co
 
 ## Contents
 
-[Overview](#overview) · [Edge IoT, energy and pods](#edge-iot-solar-and-wind-energy-and-pod-monitoring) · [Journey alerts](#journey-alerts-on-the-phone-scan-to-exit-pod-pod-faults-co2-saved) · [How the web agents work](#how-the-web-agents-work) · [Frameworks](#frameworks-and-technologies) · [Research problem](#research-problem) · [Key contributions](#key-contributions) · [How this work differs](#how-this-work-differs) · [Architecture](#system-architecture) · [Methodology](#methodology) · [Repository structure](#repository-structure) · [Installation](#installation) · [Quick start](#quick-start) · [Usage](#usage) · [Your own AI key](#use-your-own-ai-key-from-any-provider) · [Other agent networks](#calling-other-agent-networks) · [Dataset](#dataset) · [Reproducing](#reproducing-the-research) · [Benchmarks](#benchmarks) · [Tests](#tests) · [Real-model testing](#real-model-testing) · [Demo](#demo) · [Limitations](#known-limitations) · [Citation](#software-citation) · [Contributing](#contributing) · [Disclaimer](#copyright-and-disclaimer) · [License](#license)
+[Overview](#overview) · [Edge IoT, energy and pods](#edge-iot-solar-and-wind-energy-and-pod-monitoring) · [Journey alerts](#journey-alerts-on-the-phone-scan-to-exit-pod-pod-faults-co2-saved) · [How the web agents work](#how-the-web-agents-work) · [Frameworks](#frameworks-and-technologies) · [Research problem](#research-problem) · [Key contributions](#key-contributions) · [How this work differs](#how-this-work-differs) · [Architecture](#system-architecture) · [Methodology](#methodology) · [Repository structure](#repository-structure) · [Installation](#installation) · [Quick start](#quick-start) · [Usage](#usage) · [Your own AI key](#use-your-own-ai-key-from-any-provider) · [Adopting EqualView](ADOPTING.md) · [Other agent networks](#calling-other-agent-networks) · [Dataset](#dataset) · [Reproducing](#reproducing-the-research) · [Benchmarks](#benchmarks) · [Tests](#tests) · [Real-model testing](#real-model-testing) · [Demo](#demo) · [Limitations](#known-limitations) · [Citation](#software-citation) · [Contributing](#contributing) · [Disclaimer](#copyright-and-disclaimer) · [License](#license)
 
 ## Overview
 
@@ -122,16 +122,19 @@ Diagrams of every layer, the agents, the request cycle, the cross-site call, the
 
 ## Frameworks and technologies
 
+How the framework works, which Cognizant project runs where, where a visitor's AI key is kept, and five ways to adopt EqualView, with code, are in **[ADOPTING.md](ADOPTING.md)**. To add a function for your own agents in every place the framework needs: `npm run new-function -- <name> --agent <agent> [--change]`.
+
 | Layer | Framework or technology |
 | --- | --- |
 | Agentic web standard | Open Agentic Web Challenge specification ([cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web)) |
-| Agent network language | Neuro SAN HOCON, built to JSON by the challenge's `build_network.mjs` |
+| Agent network language | Neuro SAN HOCON ([cognizant-ai-lab/neuro-san](https://github.com/cognizant-ai-lab/neuro-san) format), built to JSON by the challenge's `build_network.mjs` |
 | Browser agent runtime | neuro-san-web / nsdeploy browser runtime, with LangChain.js for binding tools to the model |
 | AI models | Any OpenAI-compatible provider: Otari (US or EU), OpenRouter, or the visitor's own key. Default model `alibaba/qwen3.8-flash` |
 | EqualView interface | React 18.3.1 with htm templates (no build step) |
 | 3D view | three.js r128 |
 | Bus desk interface | Plain JavaScript modules |
 | Optional server | Python: FastAPI, Uvicorn, Pydantic, HTTPX, SQLite |
+| Python agent server (contribution only) | neuro-san 0.7.32 with [cognizant-ai-lab/neuro-san-studio](https://github.com/cognizant-ai-lab/neuro-san-studio), for the proposed Crowd Visit Planner in `contrib/`. The live websites do not use it: they run in the browser on the agentic-web runtime |
 | Tests | Node.js test runner, Playwright (browser and multi-agent tests), pytest |
 | Benchmarks | Node.js; SciPy `milp` with the HiGHS solver |
 | Hosting | Static hosting (Render or Vercel) for the websites; Render for the optional server |
@@ -256,7 +259,7 @@ Plan_View_Edge_IoT_Web_AI_Agents/
 ├── benchmarks/          benchmark scripts and recorded results
 ├── contrib/             proposed contribution to neuro-san-studio
 ├── extension/           Chrome and Edge extension
-├── tools/               build, serve and address scripts; agentify/ from the challenge
+├── tools/               build, serve, address and new-function scripts; agentify/ from the challenge
 ├── release-notes/       notes for each release
 ├── assets/screenshots/  screenshots from the Playwright tests
 └── .github/             CI, issue forms, pull request template, Dependabot
@@ -364,6 +367,8 @@ Judges and visitors can use the agents with their own key. Open **connect.html**
 
 **Forget my key on this device** removes it from the tab, the encrypted store and the chat panel's own saved settings. Use a key with a spending limit, and delete it at the provider when you are done.
 
+The full table of where a key is kept, including the chat panel's own saved settings (stored unencrypted by the challenge's runtime, so prefer connect.html on a shared computer) and the optional server's `AI_KEY`, is in [ADOPTING.md](ADOPTING.md#3-where-the-ai-key-is-kept).
+
 ### Calling other agent networks
 
 The challenge framework lets one site's agents [call another site's agent network](https://github.com/cognizant-ai-labs/agentic-web#connect-to-other-agent-networks) by its address. The partner's network then runs in the visitor's browser, on the visitor's key, and gets only the functions the partner shares. EqualView's coordinator calls two:
@@ -456,7 +461,7 @@ cd server && python -m pytest    # server: API, gateway limits, guard, ledger, P
 
 | Suite | Scope | Result on 1 January 2027 |
 | --- | --- | --- |
-| `npm test` | Published JSON matches the HOCON; queue limits, passes, gate, journey, alarm planner, bus spacing, energy, pod annealing, security policy; thousands of seeded random actions; documented numbers | 47 / 47 pass |
+| `npm test` | Published JSON matches the HOCON; queue limits, passes, gate, journey, alarm planner, bus spacing, energy, pod annealing, security policy; thousands of seeded random actions; documented numbers; the new-function helper | 49 / 49 pass |
 | `npm run test:e2e` | Both pages, the 3D view, every tab, a pass booked, checked and cancelled, no blocked script, the phone layout, the bus desk's day, the embed button, and the agents with a scripted model, including three specialists answering one request, the cross-site call, the journey alerts with a pod fault drill, and the Connect your AI model page | 29 / 29 pass |
 | Server | API, gateway limits, guard, ledger, engines agree | 33 pass |
 | Challenge checker | `node conformance/check_site.mjs <site> --local-site --scripted-only`, from the challenge's repository | Stage 1 PASS on both sites |
