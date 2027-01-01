@@ -146,10 +146,10 @@ sequenceDiagram
   RT->>M: coordinator's instructions + tools
   M-->>RT: call virtual_queue_agent
   RT->>M: queue agent's instructions + its 9 tools
-  M-->>RT: call website_find_visit_times {people: 4}
+  M-->>RT: call website_find_visit_times (people 4)
   RT->>F: find_visit_times (read, runs at once)
   F-->>RT: quietest times
-  M-->>RT: call website_book_visit_time {date, hour, people}
+  M-->>RT: call website_book_visit_time (date, hour, people)
   RT->>F: book_visit_time (irreversible)
   F->>V: Dialog "Take this time?" with date, hour, people
   V-->>F: Take this time
@@ -175,7 +175,7 @@ sequenceDiagram
   participant B as bus_desk_agent (loaded from the bus desk)
   participant BR as Bus desk bridge (frame on the bus desk's origin)
   V->>C: "Will the buses bring more than 4000 an hour?"
-  C->>RT: call <bus desk>/arrival_bus_desk
+  C->>RT: call the bus desk URL /arrival_bus_desk
   RT->>V: Consent card: contact Arrival Bus Desk on your behalf?
   V-->>RT: Allow
   RT->>B: read its public manifest and network, run it in this browser, on the visitor's model

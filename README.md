@@ -62,7 +62,7 @@ sequenceDiagram
   V-->>C: Allow
   C->>B: run the partner network in this browser
   B-->>C: answer from its read-only functions
-  C-->>V: final answer; any change waits for a confirmation dialog
+  C-->>V: final answer, and any change waits for a confirmation dialog
 ```
 
 Diagrams of every layer, the agents, the request cycle, the cross-site call, the safety design and a glossary of technical terms are in **[ARCHITECTURE.md](ARCHITECTURE.md)**.
